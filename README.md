@@ -1,160 +1,87 @@
-# barKoder Barcode Scanner SDK for Flutter
+# barKoder Flutter Barcode Scanner Plugin
 
-## Add an enterprise-grade barcode scanning engine in your [Flutter](https://barkoder.com/barcode-scanner-sdk/frameworks/flutter) app 
+Integrate enterprise-grade barcode scanning into **Flutter applications for Android and iOS** with the official barKoder Flutter plugin. The plugin exposes the native barKoder scanning engine through a Flutter-friendly API, allowing one codebase to handle QR Codes, Data Matrix, PDF417, retail barcodes and demanding scanning workflows such as DPM, Batch MultiScan, VIN and MRZ.
 
-Integrating the [barKoder Barcode Scanner SDK](https://barkoder.com) into your Enterprise or Consumer-facing mobile apps will instantly transform your user's smarphones and tablets into rugged barcode scanning devices without the need to procure and maintain expensive and sluggish hardware devices that have a very short life span.
+Use this repository when you need a production barcode scanner inside a Flutter app rather than redirecting users to an external scanner application or relying on dedicated scanning hardware.
 
-barKoder is a cutting-edge data capture solution built for modern enterprise use cases — delivering AI-powered computer vision, ultra-fast recognition, and industry-leading performance even in the most challenging real-world conditions.
+## Quick links
 
----------------------------------------------
-## Why barKoder?
+- **Flutter Barcode Scanner SDK:** [https://barkoder.com/barcode-scanner-sdk/frameworks/flutter](https://barkoder.com/barcode-scanner-sdk/frameworks/flutter)
+- **pub.dev package:** [https://pub.dev/packages/barkoder_flutter](https://pub.dev/packages/barkoder_flutter)
+- **Installation guide:** [https://barkoder.com/docs/v1/flutter/flutter-installation](https://barkoder.com/docs/v1/flutter/flutter-installation)
+- **Flutter example:** [https://barkoder.com/docs/v1/flutter/flutter-example](https://barkoder.com/docs/v1/flutter/flutter-example)
+- **API reference:** [https://barkoder.com/docs/v1/flutter/flutter-api-reference](https://barkoder.com/docs/v1/flutter/flutter-api-reference)
+- **Full demo app:** [https://github.com/barKoderSDK/barkoder-flutter-full-demo-app](https://github.com/barKoderSDK/barkoder-flutter-full-demo-app)
+- **Free trial:** [https://barkoder.com/trial](https://barkoder.com/trial)
 
-barKoder is a production-ready scanning engine trusted across industries such as:
- - Logistics & Supply Chain
- - Manufacturing & Direct Part Marking (DPM)
- - Retail & Self-Checkout
- - Automotive & VIN Capture
- - Identity Verification (MRZ + OCR)
+## Key capabilities
 
-### Key [barKoder SDK](https://barkoder.com/) capabilities include:
+barKoder is designed for production barcode capture workflows where speed and decode reliability matter. Depending on the license and configuration, the SDK supports capabilities such as:
 
-* [DPM Mode](https://barkoder.com/barcode-scanner-sdk/dpm) - Specially designed scanning template for decoding Data Matrix barcodes engraved using any Direct Part Marking (DPM) technique;
-* [MatrixSight](https://barkoder.com/barcode-scanner-sdk/matrixsight) - Proprietary algorithm that can successfully scan QR Codes or Data Matrix barcodes even when they are missing their finder, timing and/or alignment patterns, even part of the data elements;
-* [Segment Decoding](https://barkoder.com/barcode-scanner-sdk/segment-decoding) - The advanced barcode localization techniques implemented into the barKoder SDK grants an ability to recognize 1D barcodes that have significant deformations along their Z axis, getting especially handy when trying to recognize barcodes found on test tubes, bottles and other surfaces with rounded, curved, hollowed or otherwise irregular shapes;
-* [VIN Barcode Scanning Mode](https://barkoder.com/barcode-scanner-sdk/vin-scanning) - The most advanced VIN barcode scanning mode on the market, utilizing all the special algorithms of the barKoder SDK leading to the ultimate scanning experience of any kind of barcodes used for embedding Vehicle Identification Numbers, including Code 39, Code 128, QR Code and Data Matrix;
-* [DeBlur Mode](https://barkoder.com/barcode-scanner-sdk/deblur) - Whether there's lens, motion or focus blur present in EAN or UPC barcodes, the barKoder DeBlur Mode alleviates it fully and doesn't allow the scanning experience to suffer;
-* [PDF417-LineSight](https://barkoder.com/barcode-scanner-sdk/pdf417-linesight) - The robust PDF417 barcode scanner SDK that is offered by barKoder can detect even the most severely damaged PDF417 codes, including missing their start and stop patterns, stop row indicators or even entire data columns, making it the sublime choice for apps that need to reliably scan US or Canadian driver's licenses, South African vehicle license discs or driver's licenses, as well as various types of ID's such as Military, Argentinian, Colombian or South African Smart ID Cards.
-* [Barch MultiScan](https://barkoder.com/barcode-scanner-sdk/batch-multiscan) - Want to scan multiple barcodes regardless of type and density continuously? Look no further than barKoder's Batch MultiScan feature, whose result caching and location reconstruction techniques provide excellent user-experience and results.
-* [Continuous Scanning](https://barkoder.com/barcode-scanner-sdk/continuous-scanning) - barKoder’s advanced engine seamlessly captures data from multiple barcodes in real-time, enabling uninterrupted scanning workflows that boost efficiency and accuracy. Unlike traditional methods that require individual scans for each barcode, barKoder’s continuous scanning technology ensures faster data collection and processing, making it an ideal choice for high-volume scanning environments where speed and precision are critical.
-* [MRZ Scanning](https://barkoder.com/barcode-scanner-sdk/mrz) - The barKoder MRZ Scanning SDK enables fast and accurate extraction of Machine Readable Zone (MRZ) data from passports, ID cards, and travel documents. Built with advanced computer vision and OCR technology, it delivers reliable performance even in challenging conditions such as low light, glare, or motion.
-* [Augmented Reality Overlays](https://barkoder.com/barcode-scanner-sdk/augmented-reality) - barKoder’s Augmented Reality overlays bring barcode data to life by displaying real-time, contextual information directly on top of scanned items. From inventory counts to expiration dates and custom labels, your users see what matters—instantly, visually, and interactively.
+- 30+ 1D and 2D barcode symbologies, including QR Code, Data Matrix, PDF417, Code 128, Code 39, EAN/UPC, Aztec, DotCode and GS1 formats
+- [Direct Part Marking (DPM) scanning](https://barkoder.com/barcode-scanner-sdk/dpm) for difficult Data Matrix codes on metal, plastic and other industrial surfaces
+- [Batch MultiScan](https://barkoder.com/barcode-scanner-sdk/batch-multiscan) for decoding multiple barcodes in a single camera view
+- [VIN barcode scanning](https://barkoder.com/barcode-scanner-sdk/vin-scanning) for automotive workflows
+- [MRZ scanning](https://barkoder.com/barcode-scanner-sdk/mrz) for passports, ID cards and travel documents
+- Continuous scanning, image/gallery scanning and configurable regions of interest
+- Advanced decoding for damaged, deformed, low-quality and blurry barcodes
+- On-device scanning for normal mobile scanning workflows
 
---------------------------------------
-## Supported Barcode Symbologies
+For the complete feature set and platform-specific configuration options, use the official documentation linked below.
 
-barKoder supports 30+ symbologies including:
 
-1D - [Codabar](https://barkoder.com/barcode-types/codabar), [Code 11](https://barkoder.com/barcode-types/code-11), [Code 25](https://barkoder.com/barcode-types/code-25), [Code 32](https://barkoder.com/barcode-types/code-32), [Code 39](https://barkoder.com/barcode-types/code-39), [Code 93](https://barkoder.com/barcode-types/code-93), [Code 128](https://barkoder.com/barcode-types/code-128), [DataBar](https://barkoder.com/barcode-types/databar),  [EAN-8](https://barkoder.com/barcode-types/ean-upc-code), [EAN-13](https://barkoder.com/barcode-types/ean-upc-code), [GS1 Composite](https://barkoder.com/barcode-types/gs1-composite), [Interleaved 2 of 5](https://barkoder.com/barcode-types/code-25), [ITF-14](https://barkoder.com/barcode-types/code-25), [MSI Plessey](https://barkoder.com/barcode-types/msi-plessey), [Postal Barcodes](https://barkoder.com/barcode-types/postal-barcodes), [Telepen](https://barkoder.com/barcode-types/telepen), [UPC-A](https://barkoder.com/barcode-types/ean-upc-code) & [UPC-E](https://barkoder.com/barcode-types/ean-upc-code)
+## Installation
 
-2D - [Aztec Code](https://barkoder.com/barcode-types/aztec), [Aztec Compact](https://barkoder.com/barcode-types/aztec), [Data Matrix](https://barkoder.com/barcode-types/data-matrix), [PDF417](https://barkoder.com/barcode-types/pdf417), [MaxiCode](https://barkoder.com/barcode-types/maxicode), [Micro PDF417](https://barkoder.com/barcode-types/pdf417), [DotCode](https://barkoder.com/barcode-types/dotcode), [QR Code](https://barkoder.com/barcode-types/qr-code) & [Micro QR Code](https://barkoder.com/barcode-types/qr-code)
+Add the plugin to `pubspec.yaml` using the current package version from [pub.dev](https://pub.dev/packages/barkoder_flutter):
 
------------------------------------------
-## Demo Apps
+```yaml
+dependencies:
+  barkoder_flutter: <package-version>
+```
 
-Try barKoder in action:
+Install dependencies:
 
-iOS Demo App:
-https://apps.apple.com/us/app/barkoder-scanner/id6443715409
+```bash
+flutter pub get
+```
 
-Android Demo App:
-https://play.google.com/store/apps/details?id=com.barkoder.demoscanner
+Import the plugin:
 
-------------------------------------------
-## Official Flutter Documentation
+```dart
+import 'package:barkoder_flutter/barkoder_flutter.dart';
+```
 
-The Flutter SDK is fully documented here:
+Follow the [Flutter installation guide](https://barkoder.com/docs/v1/flutter/flutter-installation) for the required Android/iOS project configuration and camera permissions.
 
-Installation Guide
+## Example
 
-https://barkoder.com/docs/v1/flutter/flutter-installation
+This repository includes an [`example`](./example) project. For a larger feature showcase, use the [barKoder Flutter full demo app](https://github.com/barKoderSDK/barkoder-flutter-full-demo-app).
 
-General Example
+The official Flutter documentation includes configuration examples for common decoders, scanning modes and result handling:
 
-https://barkoder.com/docs/v1/flutter/flutter-example/general-example
+- [Flutter installation](https://barkoder.com/docs/v1/flutter/flutter-installation)
+- [Flutter example](https://barkoder.com/docs/v1/flutter/flutter-example)
+- [Flutter API reference](https://barkoder.com/docs/v1/flutter/flutter-api-reference)
 
-Flutter API Reference
+## Trial license
 
-https://barkoder.com/docs/v1/flutter/flutter-api-reference
+You can evaluate barKoder in your own application with a free trial license:
 
-Flutter Examples
+**[Get a free barKoder SDK trial](https://barkoder.com/trial)**
 
-https://barkoder.com/docs/v1/flutter/flutter-example
+The SDK can be initialized without a valid license for integration testing, but decoded results may be partially masked or marked as unlicensed. Use a valid trial or production license for complete results and licensed functionality.
 
-----------------------------------
-## Trial License
+Do not publish a trial license in a production application or public source repository.
 
-If you run the barKoder Barcode Scanner SDK without a valid trial or production license, all results upon successful barcode scans will be partially masked by asterisks (*). You can get a trial license simply by [registering on the barKoder Portal](https://barkoder.com/register) and utilizing the self-service for Evaluation License Generation! Each trial license will be good for an initial duration of 30 days and can be deployed to up to 25 devices. For any custom requirements, contact our sales team via sales@barkoder.com
 
-Note that a trial license is only supposed to be utilized in a development or staging environment. IF you decide to publish a trial license along with your app to the App Store, Play Store or any public store we won't be held accountable for any potential consequences. 
+## Support
 
-------------------------------
+Need help with integration or testing?
 
-## Free Developer Support
+- Documentation: [https://barkoder.com/docs/v1/home](https://barkoder.com/docs/v1/home)
+- Technical support: [support@barkoder.com](mailto:support@barkoder.com)
+- Sales and licensing: [sales@barkoder.com](mailto:sales@barkoder.com)
 
-Our support is completely free for integration or testing purposes and granted through the [barKoder Developer Portal](https://barkoder.com/register). After registering and logging into your account, you only need to submit a Support Issue. Alternatively, you can contact us by email via support@barkoder.com
+## License
 
----------------------------------------
-
-### Installation & Basic usage
-
-### 1. Prepare environment
-Install [Flutter SDK](https://docs.flutter.dev/get-started/install) and setup your environment
-### 2. Add our flutter package
-To add the **barkoder_flutter** package to your project, you have two options. You can either use the **barkoder_flutter** package from **pub.dev** or from a local path.
-
-To use the package from [pub.dev](https://pub.dev/packages/barkoder_flutter), add the package name and version to your project's dependencies:
-    
-    
-    dependencies:
-        flutter:
-          sdk: flutter
-      
-        barkoder_flutter: <package version>
-    
-    
-If you prefer to use a local package, download the package from [https://barkoder.com](https://barkoder.com/repository) and set the package path in your project's dependencies:    
-   
-   ``` 
-    dependencies:
-          flutter:
-            sdk: flutter
-        
-          barkoder_flutter:
-            path: <package local path>
-   ```
-### 3. Install dependencies
-Run **flutter pub get** command in terminal to install the specified dependencies in your project
-### 4. Import package
-Import the **barkoder_flutter** package in your project with:
-   ``` 
-    import 'package:barkoder_flutter/barkoder_flutter.dart';
-   ```
-### 5. BarkoderView
-At this point the **barkoder_flutter** package is installed and imported in your project. Next step is to add the **BarkoderView** in your layout and set the **licenseKey** parameter and **onBarkoderViewCreated** callback.
-   ``` 
-    @override
-      Widget build(BuildContext context) {
-        return Scaffold(
-          ...,
-          body: BarkoderView(
-                    licenseKey: 'KEY',
-                    onBarkoderViewCreated: _onBarkoderViewCreated),
-          ...
-        );
-   ```
-   The license key is a string that concists of alphanumerical characters. See the Trial License Section to learn how to get a valid license. 
-### 6. Ready to Scan Event
-Inside **_onBarkoderViewCreated** callback function the SDK is fully initialized and ready for configuration or to start the scanning process
-   ``` 
-    void _onBarkoderViewCreated(barkoder) {
-      _barkoder = barkoder;
-
-      _barkoder.setBarcodeTypeEnabled(BarcodeType.qr, true);
-      _barkoder.setRegionOfInterestVisible(true);
-    
-      ...
-    }
-
-    void _scanPressed() {
-      _barkoder.startScanning((result) {
-        // The result from successful scan is received here
-      });
-    }
-   ```
-   For the complete usage of the **barkoder_flutter** plugin please check our sample.
-### 7. Camera permissions
-Our SDK requires camera permission to be granted in order to use scanning features. For Android, the permission is set in the manifest from the plugin. For iOS you need to specify camera permission in **Info.plist** file inside your project
-   ``` 
-     <key>NSCameraUsageDescription</key>
- 	  <string>Camera permission</string>
-   ```
+This package, including the barKoder scanning engine, is proprietary software of barKoder OOD, licensed under the [barKoder End User License Agreement](https://barkoder.com/eula) (see `LICENSE`). A valid licence key is required; get a free trial key at [barkoder.com/trial](https://barkoder.com/trial).

@@ -192,6 +192,14 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.setBarcodeThumbnailOnResultEnabled(call, result: result)
             case "setThresholdBetweenDuplicatesScans":
                 self?.setThresholdBetweenDuplicatesScans(call, result: result)
+            case "setResultConfirmationCount":
+                self?.setResultConfirmationCount(call, result: result)
+            case "setResultConfirmationTimeoutMs":
+                self?.setResultConfirmationTimeoutMs(call, result: result)
+            case "setResultConfirmationMinDurationMs":
+                self?.setResultConfirmationMinDurationMs(call, result: result)
+            case "setResultConfirmationResetOnNewBarcodeMs":
+                self?.setResultConfirmationResetOnNewBarcodeMs(call, result: result)
             case "setUpcEanDeblurEnabled":
                 self?.setUpcEanDeblurEnabled(call, result: result)
             case "setMisshaped1DEnabled":
@@ -286,6 +294,14 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.isBarcodeThumbnailOnResultEnabled(result)
             case "getThresholdBetweenDuplicatesScans":
                 self?.getThresholdBetweenDuplicatesScans(result)
+            case "getResultConfirmationCount":
+                self?.getResultConfirmationCount(result)
+            case "getResultConfirmationTimeoutMs":
+                self?.getResultConfirmationTimeoutMs(result)
+            case "getResultConfirmationMinDurationMs":
+                self?.getResultConfirmationMinDurationMs(result)
+            case "getResultConfirmationResetOnNewBarcodeMs":
+                self?.getResultConfirmationResetOnNewBarcodeMs(result)
             case "getBarkoderResolution":
                 self?.getBarkoderResolution(result)
             case "getRoiCenterMark":
@@ -336,6 +352,8 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.isScanningIndicatorAlwaysVisible(result)
             case "setDynamicExposure":
                 self?.setDynamicExposure(call, result: result)
+            case "setExposureCompensationSequence":
+                self?.setExposureCompensationSequence(call, result: result)
             case "setCentricFocusAndExposure":
                 self?.setCentricFocusAndExposure(call, result: result)
             case "setEnableComposite":
@@ -510,7 +528,23 @@ extension BarkoderPlatformView: BarkoderResultDelegate {
         let barkoderResultsToJsonString = Util.barkoderResultsToJsonString(decoderResults, thumbnails: thumbnails, image: image)
         scanningResultsEventSink?(barkoderResultsToJsonString)
     }
-    
+
+}
+
+// Answers one scanImage call through its own reply, so the image result never reaches
+// startScanning's results stream (BarkoderHelper keeps it alive until it answers)
+private class ImageScanResultDelegate: NSObject, BarkoderResultDelegate {
+
+    private let result: FlutterResult
+
+    init(result: @escaping FlutterResult) {
+        self.result = result
+    }
+
+    func scanningFinished(_ decoderResults: [DecoderResult], thumbnails: [UIImage]?, image: UIImage?) {
+        result(Util.barkoderResultsToJsonString(decoderResults, thumbnails: thumbnails, image: image))
+    }
+
 }
 
 // MARK: - Setters
@@ -1172,6 +1206,47 @@ extension BarkoderPlatformView {
         result(nil)
     }
     
+    private func setResultConfirmationCount(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let resultConfirmationCount = call.arguments as? Int else {
+            return
+        }
+        
+        barkoderView.config?.resultConfirmationCount = resultConfirmationCount
+
+        result(nil)
+    }
+    
+    private func setResultConfirmationTimeoutMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let resultConfirmationTimeoutMs = call.arguments as? Int else {
+            return
+        }
+        
+        barkoderView.config?.resultConfirmationTimeoutMs = resultConfirmationTimeoutMs
+
+        result(nil)
+    }
+    
+    private func setResultConfirmationMinDurationMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let resultConfirmationMinDurationMs = call.arguments as? Int else {
+            return
+        }
+        
+        barkoderView.config?.resultConfirmationMinDurationMs = resultConfirmationMinDurationMs
+
+        result(nil)
+    }
+
+    private func setResultConfirmationResetOnNewBarcodeMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(FlutterError(code: "error", message: "Missing or invalid argument: value", details: nil))
+            return
+        }
+        
+        barkoderView.config?.resultConfirmationResetOnNewBarcodeMs = value
+        
+        result(nil)
+    }
+    
     private func setUpcEanDeblurEnabled(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
         guard let enabled = call.arguments as? Bool else {
             return
@@ -1275,10 +1350,8 @@ extension BarkoderPlatformView {
         }
         
         guard let config = barkoderView.config else { return }
-        
-        BarkoderHelper.scanImage(image, bkdConfig: config, resultDelegate: self)
-        
-        result(nil)
+
+        BarkoderHelper.scanImage(image, bkdConfig: config, resultDelegate: ImageScanResultDelegate(result: result))
     }
     
     private func setUPCEexpandToUPCA(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -1359,6 +1432,16 @@ extension BarkoderPlatformView {
         }
         
         barkoderView.setDynamicExposure(dynamicExposure)
+        
+        result(nil)
+    }
+    
+    private func setExposureCompensationSequence(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let values = call.arguments as? [NSNumber] else {
+            return
+        }
+        
+        barkoderView.setExposureCompensationSequence(values.map { $0.floatValue })
         
         result(nil)
     }
@@ -2102,6 +2185,22 @@ extension BarkoderPlatformView {
 
     private func getThresholdBetweenDuplicatesScans(_ result: @escaping FlutterResult) {
         result(barkoderView.config?.thresholdBetweenDuplicatesScans)
+    }
+
+    private func getResultConfirmationCount(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.resultConfirmationCount)
+    }
+
+    private func getResultConfirmationTimeoutMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.resultConfirmationTimeoutMs)
+    }
+
+    private func getResultConfirmationMinDurationMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.resultConfirmationMinDurationMs)
+    }
+
+    private func getResultConfirmationResetOnNewBarcodeMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.resultConfirmationResetOnNewBarcodeMs)
     }
 
     private func getBarkoderResolution(_ result: @escaping FlutterResult) {

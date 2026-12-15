@@ -239,6 +239,12 @@ class BarkoderConfig {
   bool? beepOnSuccessEnabled;
   bool? vibrateOnSuccessEnabled;
   bool? enableVINRestrictions;
+  int? thresholdBetweenDuplicatesScans;
+  bool? showDuplicatesLocations;
+  int? resultConfirmationCount;
+  int? resultConfirmationTimeoutMs;
+  int? resultConfirmationMinDurationMs;
+  int? resultConfirmationResetOnNewBarcodeMs;
   DekoderConfig? decoder;
   BarkoderARConfig? arConfig;
 
@@ -265,6 +271,12 @@ class BarkoderConfig {
       this.beepOnSuccessEnabled,
       this.vibrateOnSuccessEnabled,
       this.enableVINRestrictions,
+      this.thresholdBetweenDuplicatesScans,
+      this.showDuplicatesLocations,
+      this.resultConfirmationCount,
+      this.resultConfirmationTimeoutMs,
+      this.resultConfirmationMinDurationMs,
+      this.resultConfirmationResetOnNewBarcodeMs,
       this.decoder,
       this.arConfig});
 
@@ -292,6 +304,12 @@ class BarkoderConfig {
       "beepOnSuccessEnabled": beepOnSuccessEnabled,
       "vibrateOnSuccessEnabled": vibrateOnSuccessEnabled,
       "enableVINRestrictions": enableVINRestrictions,
+      "thresholdBetweenDuplicatesScans": thresholdBetweenDuplicatesScans,
+      "showDuplicatesLocations": showDuplicatesLocations,
+      "resultConfirmationCount": resultConfirmationCount,
+      "resultConfirmationTimeoutMs": resultConfirmationTimeoutMs,
+      "resultConfirmationMinDurationMs": resultConfirmationMinDurationMs,
+      "resultConfirmationResetOnNewBarcodeMs": resultConfirmationResetOnNewBarcodeMs,
       "decoder": decoder?.toMap(),
       "arConfig": arConfig?.toJson(),
     };
@@ -556,7 +574,7 @@ class BarcodeConfigWithLength {
   BarcodeConfigWithLength({this.enabled});
 
   BarcodeConfigWithLength.setLengthRange(
-      {this.enabled, required minLength, required maxLength})
+      {this.enabled, required int minLength, required int maxLength})
       : _minLength = minLength,
         _maxLength = maxLength;
 
@@ -587,7 +605,7 @@ class MSIBarcodeConfig {
   MSIBarcodeConfig({this.enabled, this.checksum});
 
   MSIBarcodeConfig.setLengthRange(
-      {this.enabled, required minLength, required maxLength, this.checksum})
+      {this.enabled, required int minLength, required int maxLength, this.checksum})
       : _minLength = minLength,
         _maxLength = maxLength;
 
@@ -619,7 +637,7 @@ class Code39BarcodeConfig {
   Code39BarcodeConfig({this.enabled, this.checksum});
 
   Code39BarcodeConfig.setLengthRange(
-      {this.enabled, required minLength, required maxLength, this.checksum})
+      {this.enabled, required int minLength, required int maxLength, this.checksum})
       : _minLength = minLength,
         _maxLength = maxLength;
 
@@ -651,7 +669,7 @@ class Code11BarcodeConfig {
   Code11BarcodeConfig({this.enabled, this.checksum});
 
   Code11BarcodeConfig.setLengthRange(
-      {this.enabled, required minLength, required maxLength, this.checksum})
+      {this.enabled, required int minLength, required int maxLength, this.checksum})
       : _minLength = minLength,
         _maxLength = maxLength;
 
@@ -683,7 +701,7 @@ class BarcodeConfigWithDpmMode {
   BarcodeConfigWithDpmMode({this.enabled, this.dpmMode});
 
   BarcodeConfigWithDpmMode.setLengthRange(
-      {this.enabled, required minLength, required maxLength})
+      {this.enabled, required int minLength, required int maxLength})
       : _minLength = minLength,
         _maxLength = maxLength;
 
@@ -716,7 +734,7 @@ class QRBarcodeConfig {
   QRBarcodeConfig({this.enabled, this.dpmMode, this.multiPartMerge});
 
   QRBarcodeConfig.setLengthRange(
-      {this.enabled, required minLength, required maxLength})
+      {this.enabled, required int minLength, required int maxLength})
       : _minLength = minLength,
         _maxLength = maxLength;
 

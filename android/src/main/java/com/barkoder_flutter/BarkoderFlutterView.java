@@ -23,6 +23,7 @@ import org.json.JSONObject;
 
 import java.lang.ref.SoftReference;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 import io.flutter.plugin.common.BinaryMessenger;
@@ -364,6 +365,18 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
             case "setThresholdBetweenDuplicatesScans":
                 setThresholdBetweenDuplicatesScans((int) call.arguments, result);
                 break;
+            case "setResultConfirmationCount":
+                setResultConfirmationCount((int) call.arguments, result);
+                break;
+            case "setResultConfirmationTimeoutMs":
+                setResultConfirmationTimeoutMs((int) call.arguments, result);
+                break;
+            case "setResultConfirmationMinDurationMs":
+                setResultConfirmationMinDurationMs((int) call.arguments, result);
+                break;
+            case "setResultConfirmationResetOnNewBarcodeMs":
+                setResultConfirmationResetOnNewBarcodeMs((int) call.arguments, result);
+                break;
             case "setUpcEanDeblurEnabled":
                 setUpcEanDeblurEnabled((boolean) call.arguments, result);
                 break;
@@ -415,6 +428,18 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
             case "getThresholdBetweenDuplicatesScans":
                 getThresholdBetweenDuplicatesScans(result);
                 break;
+            case "getResultConfirmationCount":
+                getResultConfirmationCount(result);
+                break;
+            case "getResultConfirmationTimeoutMs":
+                getResultConfirmationTimeoutMs(result);
+                break;
+            case "getResultConfirmationMinDurationMs":
+                getResultConfirmationMinDurationMs(result);
+                break;
+            case "getResultConfirmationResetOnNewBarcodeMs":
+                getResultConfirmationResetOnNewBarcodeMs(result);
+                break;
             case "getMulticodeCachingEnabled":
                 getMulticodeCachingEnabled(result);
                 break;
@@ -465,6 +490,9 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 break;
             case "setDynamicExposure":
                 setDynamicExposure((int) call.arguments, result);
+                break;
+            case "setExposureCompensationSequence":
+                setExposureCompensationSequence((List<Number>) call.arguments, result);
                 break;
             case "setCentricFocusAndExposure":
                 setCentricFocusAndExposure((boolean) call.arguments, result);
@@ -1193,6 +1221,30 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
         methodResult.success(null);
     }
 
+    private void setResultConfirmationCount(int resultConfirmationCount, MethodChannel.Result methodResult) {
+        bkdView.config.setResultConfirmationCount(resultConfirmationCount);
+
+        methodResult.success(null);
+    }
+
+    private void setResultConfirmationTimeoutMs(int resultConfirmationTimeoutMs, MethodChannel.Result methodResult) {
+        bkdView.config.setResultConfirmationTimeoutMs(resultConfirmationTimeoutMs);
+
+        methodResult.success(null);
+    }
+
+    private void setResultConfirmationMinDurationMs(int resultConfirmationMinDurationMs, MethodChannel.Result methodResult) {
+        bkdView.config.setResultConfirmationMinDurationMs(resultConfirmationMinDurationMs);
+
+        methodResult.success(null);
+    }
+
+    private void setResultConfirmationResetOnNewBarcodeMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.setResultConfirmationResetOnNewBarcodeMs(value);
+
+        methodResult.success(null);
+    }
+
     private void setUpcEanDeblurEnabled(boolean upcEanDeblurEnabled, MethodChannel.Result methodResult) {
         bkdView.config.getDecoderConfig().upcEanDeblur = upcEanDeblurEnabled;
 
@@ -1294,6 +1346,17 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
 
     private void setDynamicExposure(int dynamicExposure, MethodChannel.Result methodResult) {
         bkdView.setDynamicExposure(dynamicExposure);
+
+        methodResult.success(null);
+    }
+
+    private void setExposureCompensationSequence(List<Number> values, MethodChannel.Result methodResult) {
+        float[] exposureCompensationSequence = new float[values.size()];
+        for (int i = 0; i < values.size(); i++) {
+            exposureCompensationSequence[i] = values.get(i).floatValue();
+        }
+
+        bkdView.setExposureCompensationSequence(exposureCompensationSequence);
 
         methodResult.success(null);
     }
@@ -1739,6 +1802,22 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
         methodResult.success(bkdView.config.getThresholdBetweenDuplicatesScans());
     }
 
+    private void getResultConfirmationCount(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getResultConfirmationCount());
+    }
+
+    private void getResultConfirmationTimeoutMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getResultConfirmationTimeoutMs());
+    }
+
+    private void getResultConfirmationMinDurationMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getResultConfirmationMinDurationMs());
+    }
+
+    private void getResultConfirmationResetOnNewBarcodeMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getResultConfirmationResetOnNewBarcodeMs());
+    }
+
     private void getMulticodeCachingEnabled(MethodChannel.Result methodResult) {
         methodResult.success(BarkoderConfig.IsMulticodeCachingEnabled());
     }
@@ -1848,8 +1927,6 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
     }
 
     private void scanImage(String base64image, MethodChannel.Result methodResult) {
-        SoftReference<EventChannel.EventSink> scanningResultsEventSinkRef = new SoftReference<>(scanningResultsEventSink);
-
         // Decode the base64 image string into a byte array using android.util.Base64
         byte[] imageData = android.util.Base64.decode(base64image, android.util.Base64.DEFAULT);
         if (imageData == null) {
@@ -1862,14 +1939,10 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
             return;
         }
 
-        // Call the BarkoderHelper's scanImage function with the image, config, and result delegate
-        BarkoderHelper.scanImage(image, bkdView.config, (results, thumbnails, resultImage) -> {
-            EventChannel.EventSink sink = scanningResultsEventSinkRef.get();
-            if (sink != null)
-                sink.success(Util.barkoderResultsToJsonString(results, thumbnails, resultImage));
-        }, this.bkdView.getContext());
-
-        methodResult.success(null);
+        // The image result is this call's own reply, so it never reaches startScanning's results stream
+        BarkoderHelper.scanImage(image, bkdView.config, (results, thumbnails, resultImage) ->
+                methodResult.success(Util.barkoderResultsToJsonString(results, thumbnails, resultImage)),
+                this.bkdView.getContext());
     }
 
     //endregion Methods

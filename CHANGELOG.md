@@ -1,3 +1,29 @@
+## 1.7.5
+* Updated barKoder SDK to 1.7.5.
+* Added result confirmation, with getters: a barcode is returned only after it has been decoded the number of times set with setResultConfirmationCount. Optional: setResultConfirmationMinDurationMs (the minimum time the barcode must stay in view), setResultConfirmationTimeoutMs (the count resets if the barcode isn't decoded for this long) and setResultConfirmationResetOnNewBarcodeMs (the count resets when the camera moves to another barcode).
+* Added setExposureCompensationSequence, which cycles the camera through a list of exposure compensation values.
+* scanImage no longer takes over startScanning's results, and its Future completes after the callback has run.
+* Android: builds with AGP 9 and Gradle 9 (compileSdk 36, Java 17; the app's AGP is used).
+* Faster AR mode when many barcodes are in view.
+* iOS: added support for the iPhone Duo inner display and the iPhone 18 front camera.
+* iOS: faster scanImage on images that hold many barcodes.
+* iOS: fixed crashes when stopScanning is called from an AR results callback and when scanImage is called without a licensed config.
+* Android: fixed a crash when the scan screen is closed while the camera is still opening.
+* Android: fixed a race condition when the camera is opened and closed at the same time, and a crash when config methods are called from two threads concurrently.
+* General stability improvements.
+* From the decoding library (1.7.5.33):
+  * Better reading: a new whole-line reader for UPC / EAN with more reads of blurred codes and their 2- or 5-digit add-ons; damaged or partly cut-off PDF417; DotCode; Micro QR at an angle.
+  * DPM mode for QR and Micro QR now works at Normal and Fast speed, and Micro QR DPM works without QR enabled.
+  * Fewer misreads: stricter error correction for all 2D codes, and random dots and textures are no longer read as small Data Matrix codes.
+  * Decoder fixes for Code 11, Code 39 Full ASCII, MSI, DataBar (14, Limited, Expanded, Stacked), PDF417 and Macro PDF417, Composite, Aztec, and the Postnet, Planet and Japan Post postal codes. The same image now gives the same result on every run.
+  * Macro PDF417 results carry the segment info (macro_segment_index, macro_file_id, macro_last_segment).
+  * Fixed crashes on very large images and memory errors in the 1D, PDF417 and image-processing code; YUV input is read correctly at all sizes.
+  * Fixed an AAMVA crash.
+  * Android: fixed a wrong GTIN from DataBar 14 / Limited on 32-bit devices, and swapped red and blue in RGBA_8888 camera frames.
+  * Licensing: far fewer repeated license checks and a stable device id. iOS: a restored backup no longer copies the device id to another device, and a server error page (e.g. 503) is no longer taken as the license answer. Android: the device id is no longer empty on some devices, and the saved license answer is no longer wiped on every start on 32-bit devices.
+  * Fixed memory leaks in the iOS and Android wrappers, and on Android a crash when the scan area changes during scanning.
+  * The native libraries are 20–33 % smaller.
+
 ## 1.7.2
 * Updated barKoder SDK 1.7.2
 * Added setPreviewMirrored setting to control front camera mirroring

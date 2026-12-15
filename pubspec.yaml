@@ -1,7 +1,15 @@
 name: barkoder_flutter
 description: Flutter support for Barkoder - a Barcode Scanner SDK for the modern enterprise.
-version: 1.7.2
+version: 1.7.5
 homepage: https://barkoder.com
+repository: https://github.com/barKoderSDK/flutter-plugin
+issue_tracker: https://github.com/barKoderSDK/flutter-plugin/issues
+topics:
+  - barcode
+  - scanner
+  - qr-code
+  - mrz
+  - camera
 
 environment:
   sdk: '>=2.19.2 <4.0.0'

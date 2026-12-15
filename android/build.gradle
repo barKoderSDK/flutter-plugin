@@ -1,45 +1,36 @@
-group 'com.barkoder_flutter'
-version '1.0'
+group = "com.barkoder_flutter"
+version = "1.0"
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.1.2'
-    }
-}
+// The Android Gradle Plugin comes from the host app's build (its settings.gradle
+// plugins block), so the plugin builds with whatever AGP version the app uses.
+apply plugin: "com.android.library"
 
 rootProject.allprojects {
     repositories {
         google()
         mavenCentral()
 
-       flatDir {
-           dirs project(':barkoder_flutter').file('barkoder')
-       }
+        flatDir {
+            dirs project(":barkoder_flutter").file("barkoder")
+        }
     }
 }
 
-apply plugin: 'com.android.library'
-
 android {
-    compileSdkVersion 31
+    namespace = "com.barkoder.flutter"
 
-    namespace "com.barkoder.flutter"
+    compileSdk = 36
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        minSdkVersion 21
+        minSdk = 21
     }
+}
 
-    dependencies {
-        implementation(name: 'barkoder', ext: 'aar')
-    }
+dependencies {
+    implementation(name: "barkoder", ext: "aar")
 }

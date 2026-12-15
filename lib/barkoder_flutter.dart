@@ -353,16 +353,12 @@ class Barkoder {
       ));
     }
 
-    _clearScanningResultsStreamSubscription();
-    _scanningResultsStreamSubscription =
-        _scanningResultsStream.listen((result) {
-      BarkoderResult barkoderResult =
-          BarkoderResult.fromJson(json.decode(result));
-      resultsCallback(
-          barkoderResult); // Pass the BarkoderResult to the callback
-    });
-
-    await _methodChannel.invokeMethod('scanImage', base64image);
+    // The image result is this call's own reply, so startScanning's results callback keeps getting the camera results
+    final String? result =
+        await _methodChannel.invokeMethod<String>('scanImage', base64image);
+    if (result != null) {
+      resultsCallback(BarkoderResult.fromJson(json.decode(result)));
+    }
   }
 
   /// Retrieves the hexadecimal color code representing the line color used to indicate the location of detected barcodes.
@@ -1211,6 +1207,89 @@ class Barkoder {
         'setThresholdBetweenDuplicatesScans', thresholdBetweenDuplicatesScans);
   }
 
+  /// Sets how many times the same barcode must be detected before it is returned.
+  ///
+  /// [resultConfirmationCount]: An integer representing the required number of detections. Default value is 1.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int count = 3;
+  /// _barkoder.setResultConfirmationCount(count);
+  /// print('Result confirmation count set to: $count');
+  /// ```
+  Future<void> setResultConfirmationCount(int resultConfirmationCount) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod(
+        'setResultConfirmationCount', resultConfirmationCount);
+  }
+
+  /// Sets the time window in which the confirmation detections of the same barcode must occur.
+  ///
+  /// [resultConfirmationTimeoutMs]: An integer representing the time window in milliseconds. Default value is 3000.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int timeout = 3000; // 3 seconds
+  /// _barkoder.setResultConfirmationTimeoutMs(timeout);
+  /// print('Result confirmation timeout set to: $timeout milliseconds');
+  /// ```
+  Future<void> setResultConfirmationTimeoutMs(int resultConfirmationTimeoutMs) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod(
+        'setResultConfirmationTimeoutMs', resultConfirmationTimeoutMs);
+  }
+
+  /// Sets the minimum time a barcode must stay in view before it is returned.
+  ///
+  /// [resultConfirmationMinDurationMs]: An integer representing the minimum time in milliseconds. Default value is 0.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int minDuration = 500; // 0.5 seconds
+  /// _barkoder.setResultConfirmationMinDurationMs(minDuration);
+  /// print('Result confirmation minimum duration set to: $minDuration milliseconds');
+  /// ```
+  Future<void> setResultConfirmationMinDurationMs(
+      int resultConfirmationMinDurationMs) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod(
+        'setResultConfirmationMinDurationMs', resultConfirmationMinDurationMs);
+  }
+
+  /// With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode
+  /// is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setResultConfirmationResetOnNewBarcodeMs(300);
+  /// ```
+  Future<void> setResultConfirmationResetOnNewBarcodeMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setResultConfirmationResetOnNewBarcodeMs', value);
+  }
+
   /// Retrieves the threshold between duplicate scans.
   ///
   /// Returns a [Future] that completes with an integer representing the threshold between duplicate scans.
@@ -1229,6 +1308,84 @@ class Barkoder {
 
     return await _methodChannel
         .invokeMethod('getThresholdBetweenDuplicatesScans');
+  }
+
+  /// Retrieves how many times the same barcode must be detected before it is returned.
+  ///
+  /// Returns a [Future] that completes with an integer representing the result confirmation count.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int count = await _barkoder.getResultConfirmationCount;
+  /// print('Result confirmation count: $count');
+  /// ```
+  Future<int> get getResultConfirmationCount async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getResultConfirmationCount');
+  }
+
+  /// Retrieves the time window in which the confirmation detections of the same barcode must occur.
+  ///
+  /// Returns a [Future] that completes with an integer representing the result confirmation timeout in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int timeout = await _barkoder.getResultConfirmationTimeoutMs;
+  /// print('Result confirmation timeout: $timeout milliseconds');
+  /// ```
+  Future<int> get getResultConfirmationTimeoutMs async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getResultConfirmationTimeoutMs');
+  }
+
+  /// Retrieves the minimum time a barcode must stay in view before it is returned.
+  ///
+  /// Returns a [Future] that completes with an integer representing the result confirmation minimum duration in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int minDuration = await _barkoder.getResultConfirmationMinDurationMs;
+  /// print('Result confirmation minimum duration: $minDuration milliseconds');
+  /// ```
+  Future<int> get getResultConfirmationMinDurationMs async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel
+        .invokeMethod('getResultConfirmationMinDurationMs');
+  }
+
+  /// Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over
+  /// when another barcode is read.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int resetMs = await _barkoder.getResultConfirmationResetOnNewBarcodeMs();
+  /// print('resetMs: $resetMs');
+  /// ```
+  Future<int> getResultConfirmationResetOnNewBarcodeMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getResultConfirmationResetOnNewBarcodeMs');
   }
 
 //endregion BarkoderConfig APIs
@@ -2015,22 +2172,10 @@ class Barkoder {
 
   /// Sets whether the detection of misshaped 1D barcodes is enabled.
   ///
-  /// [enabled]: A boolean indicating whether to enable/disable the detection of misshaped 1D barcodes.
-  ///
-  /// Example usage:
-  /// ```dart
-  /// bool isEnabled = true;
-  /// _barkoder.setEnableMisshaped1DEnabled(isEnabled);
-  /// print('Misshaped 1D barcode detection enabled set to: $isEnabled');
-  /// ```
+  /// Deprecated: use [setMisshaped1DEnabled], which does the same thing.
+  @Deprecated('Use setMisshaped1DEnabled instead.')
   Future<void> setEnableMisshaped1DEnabled(bool enabled) {
-    if (_isBarkoderViewNotMounted) {
-      return Future.error(PlatformException(
-          code: BarkoderErrors.barkoderViewNotMounted,
-          message: BarkoderErrors.barkodeViewNotMountedDesc));
-    }
-
-    return _methodChannel.invokeMethod('setEnableMisshaped1DEnabled', enabled);
+    return setMisshaped1DEnabled(enabled);
   }
 
   /// Configures the Barkoder functionality based on the provided configuration.
@@ -2331,6 +2476,27 @@ class Barkoder {
 
     return _methodChannel.invokeMethod(
         'setDynamicExposure', dynamicExposure);
+  }
+
+  /// Sets the camera's exposure by cycling through the supplied exposure compensation values.
+  ///
+  /// [values]: The exposure compensation offsets, such as [-1, 0, 1]. An empty list stops cycling and resets compensation to zero.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// List<double> values = [-1, 0, 1];
+  /// _barkoder.setExposureCompensationSequence(values);
+  /// print('Camera exposure compensation sequence: $values');
+  /// ```
+  Future<void> setExposureCompensationSequence(List<double> values) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod(
+        'setExposureCompensationSequence', values);
   }
 
   /// Sets the camera to use the center of the viewfinder for focus and exposure.
