@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import 'package:flutter/services.dart';
 import 'dart:convert';
@@ -21,6 +23,7 @@ class Barkoder {
 
   StreamSubscription<dynamic>? _scanningResultsStreamSubscription;
   StreamSubscription<dynamic>? _uiEventsSubscription;
+  StreamSubscription<dynamic>? _scanLayoutStateSubscription;
 
   bool _isBarkoderViewNotMounted = true;
 
@@ -32,6 +35,8 @@ class Barkoder {
     _isBarkoderViewNotMounted = true;
     _uiEventsSubscription?.cancel();
     _uiEventsSubscription = null;
+    _scanLayoutStateSubscription?.cancel();
+    _scanLayoutStateSubscription = null;
   }
 
   /// Registers a callback to handle the Close Button tap event during scanning.
@@ -1271,25 +1276,6 @@ class Barkoder {
         'setResultConfirmationMinDurationMs', resultConfirmationMinDurationMs);
   }
 
-  /// With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode
-  /// is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
-  ///
-  /// [value]: The time in milliseconds.
-  ///
-  /// Example usage:
-  /// ```dart
-  /// await _barkoder.setResultConfirmationResetOnNewBarcodeMs(300);
-  /// ```
-  Future<void> setResultConfirmationResetOnNewBarcodeMs(int value) {
-    if (_isBarkoderViewNotMounted) {
-      return Future.error(PlatformException(
-          code: BarkoderErrors.barkoderViewNotMounted,
-          message: BarkoderErrors.barkodeViewNotMountedDesc));
-    }
-
-    return _methodChannel.invokeMethod('setResultConfirmationResetOnNewBarcodeMs', value);
-  }
-
   /// Retrieves the threshold between duplicate scans.
   ///
   /// Returns a [Future] that completes with an integer representing the threshold between duplicate scans.
@@ -1366,26 +1352,6 @@ class Barkoder {
 
     return await _methodChannel
         .invokeMethod('getResultConfirmationMinDurationMs');
-  }
-
-  /// Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over
-  /// when another barcode is read.
-  ///
-  /// Returns a [Future] that completes with a [int] value.
-  ///
-  /// Example usage:
-  /// ```dart
-  /// int resetMs = await _barkoder.getResultConfirmationResetOnNewBarcodeMs();
-  /// print('resetMs: $resetMs');
-  /// ```
-  Future<int> getResultConfirmationResetOnNewBarcodeMs() async {
-    if (_isBarkoderViewNotMounted) {
-      return Future.error(PlatformException(
-          code: BarkoderErrors.barkoderViewNotMounted,
-          message: BarkoderErrors.barkodeViewNotMountedDesc));
-    }
-
-    return await _methodChannel.invokeMethod('getResultConfirmationResetOnNewBarcodeMs');
   }
 
 //endregion BarkoderConfig APIs
@@ -3847,5 +3813,1977 @@ class Barkoder {
   void _clearScanningResultsStreamSubscription() {
     _scanningResultsStreamSubscription?.cancel();
     _scanningResultsStreamSubscription = null;
+  }
+
+  /// Sets the corner radius (in points) of everything drawn outside AR mode: barcode locations, frame candidates
+  /// and the outlines in result images. 0 gives sharp corners. Default is 4.
+  ///
+  /// [value]: The corner radius in points.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setLocationCornerRadius(4.0);
+  /// ```
+  Future<void> setLocationCornerRadius(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setLocationCornerRadius', value);
+  }
+
+  /// Retrieves the corner radius (in points) of everything drawn outside AR mode.
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double cornerRadius = await _barkoder.getLocationCornerRadius();
+  /// print('cornerRadius: $cornerRadius');
+  /// ```
+  Future<double> getLocationCornerRadius() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getLocationCornerRadius');
+  }
+
+  /// Shows a gray outline where the decoder sees a barcode it hasn't read yet. The outline appears once the barcode
+  /// has been seen for about 1 second (camera scanning only).
+  ///
+  /// [value]: A boolean indicating whether to show frame candidates.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setShowFrameCandidates(true);
+  /// ```
+  Future<void> setShowFrameCandidates(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setShowFrameCandidates', value);
+  }
+
+  /// Retrieves whether frame candidates (barcodes seen but not read yet) are shown.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool showFrameCandidates = await _barkoder.getShowFrameCandidates();
+  /// print('showFrameCandidates: $showFrameCandidates');
+  /// ```
+  Future<bool> getShowFrameCandidates() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getShowFrameCandidates');
+  }
+
+  /// Enables or disables auto boost: while the user keeps aiming at a barcode the decoder sees but can't read, some
+  /// frames decode it with stronger settings. Applies to the whole app. A result from a boosted frame has
+  /// `extra['boosted'] == '1'`.
+  ///
+  /// [value]: A boolean indicating whether to enable auto boost.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setAutoBoostEnabled(true);
+  /// ```
+  Future<void> setAutoBoostEnabled(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setAutoBoostEnabled', value);
+  }
+
+  /// Retrieves whether auto boost is enabled.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool autoBoostEnabled = await _barkoder.isAutoBoostEnabled();
+  /// print('autoBoostEnabled: $autoBoostEnabled');
+  /// ```
+  Future<bool> isAutoBoostEnabled() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('isAutoBoostEnabled');
+  }
+
+  /// With result confirmation on: a barcode still being confirmed starts its confirmation over when another barcode
+  /// is read and it hasn't been read for this many milliseconds. 0 turns it off (default).
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setResultConfirmationResetOnNewBarcodeMs(300);
+  /// ```
+  Future<void> setResultConfirmationResetOnNewBarcodeMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setResultConfirmationResetOnNewBarcodeMs', value);
+  }
+
+  /// Retrieves the time (in milliseconds) after which a barcode still being confirmed starts its confirmation over
+  /// when another barcode is read.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int resetMs = await _barkoder.getResultConfirmationResetOnNewBarcodeMs();
+  /// print('resetMs: $resetMs');
+  /// ```
+  Future<int> getResultConfirmationResetOnNewBarcodeMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getResultConfirmationResetOnNewBarcodeMs');
+  }
+
+  /// Sets the scan layout: the layout JSON, or the layout editor's packed form, as one string. An empty string
+  /// removes the layout. Needs the OCR Text licence and the custom option `enable_ocr_functionality` set to 1.
+  /// Every label comes back as one result of the layout type (barcodeType 44).
+  ///
+  /// [value]: The scan layout as one string.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setScanLayout('{...}');
+  /// ```
+  Future<void> setScanLayout(String value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setScanLayout', value);
+  }
+
+  /// Retrieves the scan layout that is set; an empty string when there is none.
+  ///
+  /// Returns a [Future] that completes with a [String] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// String scanLayout = await _barkoder.getScanLayout();
+  /// print('scanLayout: $scanLayout');
+  /// ```
+  Future<String> getScanLayout() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getScanLayout');
+  }
+
+  /// Enables or disables the use of the gyroscope for AR tracking, which helps on fast turns and through blurred
+  /// frames.
+  ///
+  /// [value]: A boolean indicating whether to use the gyroscope.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARUseGyroscope(true);
+  /// ```
+  Future<void> setARUseGyroscope(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARUseGyroscope', value);
+  }
+
+  /// Retrieves whether the gyroscope is used for AR tracking.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool useGyroscope = await _barkoder.getARUseGyroscope();
+  /// print('useGyroscope: $useGyroscope');
+  /// ```
+  Future<bool> getARUseGyroscope() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARUseGyroscope');
+  }
+
+  /// Sets whether a barcode's AR box is hidden while the barcode is outside where the decoder reads (outside the
+  /// region of interest, off the scan line, or away from the centre with center scan). Default is true.
+  ///
+  /// [value]: A boolean indicating whether to hide the box.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARHideOutsideScanArea(true);
+  /// ```
+  Future<void> setARHideOutsideScanArea(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARHideOutsideScanArea', value);
+  }
+
+  /// Retrieves whether a barcode's AR box is hidden while the barcode is outside where the decoder reads.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool hideOutsideScanArea = await _barkoder.getARHideOutsideScanArea();
+  /// print('hideOutsideScanArea: $hideOutsideScanArea');
+  /// ```
+  Future<bool> getARHideOutsideScanArea() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARHideOutsideScanArea');
+  }
+
+  /// Sets the corner radius of the AR boxes in points (scan layout boxes too). 0 gives sharp corners. Default is 4.
+  ///
+  /// [value]: The corner radius in points.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARCornerRadius(4.0);
+  /// ```
+  Future<void> setARCornerRadius(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARCornerRadius', value);
+  }
+
+  /// Retrieves the corner radius of the AR boxes in points.
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double cornerRadius = await _barkoder.getARCornerRadius();
+  /// print('cornerRadius: $cornerRadius');
+  /// ```
+  Future<double> getARCornerRadius() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARCornerRadius');
+  }
+
+  /// Scan layouts in AR mode: returns the label by itself, without Accept / Reset buttons, once every field is
+  /// confirmed, or 10 seconds after it was first read when its required fields are read.
+  ///
+  /// [value]: A boolean indicating whether to accept labels automatically.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARScanLayoutAutoAccept(true);
+  /// ```
+  Future<void> setARScanLayoutAutoAccept(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARScanLayoutAutoAccept', value);
+  }
+
+  /// Retrieves whether scan layout labels are returned by themselves in AR mode, without Accept / Reset buttons.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool autoAccept = await _barkoder.getARScanLayoutAutoAccept();
+  /// print('autoAccept: $autoAccept');
+  /// ```
+  Future<bool> getARScanLayoutAutoAccept() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARScanLayoutAutoAccept');
+  }
+
+  /// Scan layouts in AR mode: writes a text field's value inside its box. False writes it above the box, like a
+  /// header. Default is true.
+  ///
+  /// [value]: A boolean indicating whether to write the value inside the box.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARScanLayoutTextInside(true);
+  /// ```
+  Future<void> setARScanLayoutTextInside(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARScanLayoutTextInside', value);
+  }
+
+  /// Retrieves whether a scan layout text field's value is written inside its box in AR mode.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool textInside = await _barkoder.getARScanLayoutTextInside();
+  /// print('textInside: $textInside');
+  /// ```
+  Future<bool> getARScanLayoutTextInside() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARScanLayoutTextInside');
+  }
+
+  /// Sets how gently an AR box starts gliding (0 to 1). Works like a CSS cubic-bezier curve together with the
+  /// deceleration.
+  ///
+  /// [value]: A value from 0 to 1.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARLocationTransitionAcceleration(0.3);
+  /// ```
+  Future<void> setARLocationTransitionAcceleration(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARLocationTransitionAcceleration', value);
+  }
+
+  /// Retrieves how gently an AR box starts gliding (0 to 1).
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double acceleration = await _barkoder.getARLocationTransitionAcceleration();
+  /// print('acceleration: $acceleration');
+  /// ```
+  Future<double> getARLocationTransitionAcceleration() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARLocationTransitionAcceleration');
+  }
+
+  /// Sets how gently an AR box stops gliding (0 to 1).
+  ///
+  /// [value]: A value from 0 to 1.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARLocationTransitionDeceleration(0.5);
+  /// ```
+  Future<void> setARLocationTransitionDeceleration(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARLocationTransitionDeceleration', value);
+  }
+
+  /// Retrieves how gently an AR box stops gliding (0 to 1).
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double deceleration = await _barkoder.getARLocationTransitionDeceleration();
+  /// print('deceleration: $deceleration');
+  /// ```
+  Future<double> getARLocationTransitionDeceleration() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARLocationTransitionDeceleration');
+  }
+
+  /// Sets how long a new AR box takes to fade in, in milliseconds.
+  ///
+  /// [value]: The duration in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARAppearDurationMs(150);
+  /// ```
+  Future<void> setARAppearDurationMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARAppearDurationMs', value);
+  }
+
+  /// Retrieves how long a new AR box takes to fade in, in milliseconds.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int appearDurationMs = await _barkoder.getARAppearDurationMs();
+  /// print('appearDurationMs: $appearDurationMs');
+  /// ```
+  Future<int> getARAppearDurationMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARAppearDurationMs');
+  }
+
+  /// Sets the size a new AR box starts at, as a percent of the box: above 100 it shrinks onto the barcode, below
+  /// 100 it grows.
+  ///
+  /// [value]: The start size as a percent of the box.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARAppearStartPercent(108);
+  /// ```
+  Future<void> setARAppearStartPercent(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARAppearStartPercent', value);
+  }
+
+  /// Retrieves the size a new AR box starts at, as a percent of the box.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int appearStartPercent = await _barkoder.getARAppearStartPercent();
+  /// print('appearStartPercent: $appearStartPercent');
+  /// ```
+  Future<int> getARAppearStartPercent() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARAppearStartPercent');
+  }
+
+  /// Sets how a new AR box settles onto the barcode: 0 smoothstep, 1 linear, 2 to 4 ease-out (quadratic, cubic,
+  /// quintic).
+  ///
+  /// [value]: The curve, 0 to 4.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARAppearCurve(0);
+  /// ```
+  Future<void> setARAppearCurve(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARAppearCurve', value);
+  }
+
+  /// Retrieves how a new AR box settles onto the barcode: 0 smoothstep, 1 linear, 2 to 4 ease-out.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int appearCurve = await _barkoder.getARAppearCurve();
+  /// print('appearCurve: $appearCurve');
+  /// ```
+  Future<int> getARAppearCurve() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARAppearCurve');
+  }
+
+  /// Sets the camera speed (percent of the image per frame) below which an AR box hidden after a fast move shows
+  /// again. 0 shows it at once.
+  ///
+  /// [value]: The speed as a percent of the image per frame.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARRevealMaxSpeedPercent(2.0);
+  /// ```
+  Future<void> setARRevealMaxSpeedPercent(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARRevealMaxSpeedPercent', value);
+  }
+
+  /// Retrieves the camera speed (percent of the image per frame) below which a hidden AR box shows again.
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double revealMaxSpeed = await _barkoder.getARRevealMaxSpeedPercent();
+  /// print('revealMaxSpeed: $revealMaxSpeed');
+  /// ```
+  Future<double> getARRevealMaxSpeedPercent() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARRevealMaxSpeedPercent');
+  }
+
+  /// Sets how far (in barcode sizes) an AR box glides to a corrected position; farther, it's drawn anew. 0 never
+  /// glides.
+  ///
+  /// [value]: The distance in barcode sizes.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARGlideMaxJump(2.0);
+  /// ```
+  Future<void> setARGlideMaxJump(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARGlideMaxJump', value);
+  }
+
+  /// Retrieves how far (in barcode sizes) an AR box glides to a corrected position.
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double glideMaxJump = await _barkoder.getARGlideMaxJump();
+  /// print('glideMaxJump: $glideMaxJump');
+  /// ```
+  Future<double> getARGlideMaxJump() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARGlideMaxJump');
+  }
+
+  /// Lets the decoder skip the codes AR tracking holds steadily, so each frame it only looks for new codes (much
+  /// less work with many codes in view). A skipped code is still read again every skipRefreshMs. Default is true.
+  ///
+  /// [value]: A boolean indicating whether to skip the codes AR tracking holds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARSkipTrackedRegions(true);
+  /// ```
+  Future<void> setARSkipTrackedRegions(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARSkipTrackedRegions', value);
+  }
+
+  /// Retrieves whether the decoder skips the codes AR tracking holds steadily.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool skipTrackedRegions = await _barkoder.getARSkipTrackedRegions();
+  /// print('skipTrackedRegions: $skipTrackedRegions');
+  /// ```
+  Future<bool> getARSkipTrackedRegions() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARSkipTrackedRegions');
+  }
+
+  /// With the skip on (setARSkipTrackedRegions): a skipped code is read again this long after its last read, in
+  /// milliseconds (give or take a fifth per code). Default is 1500.
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARSkipRefreshMs(1500);
+  /// ```
+  Future<void> setARSkipRefreshMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARSkipRefreshMs', value);
+  }
+
+  /// Retrieves how long after its last read a skipped code is read again, in milliseconds.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int skipRefreshMs = await _barkoder.getARSkipRefreshMs();
+  /// print('skipRefreshMs: $skipRefreshMs');
+  /// ```
+  Future<int> getARSkipRefreshMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARSkipRefreshMs');
+  }
+
+  /// With the skip on: the decoder stops after this many results per frame (only new codes are left to find). 0
+  /// keeps 200, as without the skip. Default is 0.
+  ///
+  /// [value]: The number of results; 0 for 200.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARSkipMaxResults(20);
+  /// ```
+  Future<void> setARSkipMaxResults(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARSkipMaxResults', value);
+  }
+
+  /// Retrieves the decoder's results limit per frame while the skip is on (0: 200).
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int skipMaxResults = await _barkoder.getARSkipMaxResults();
+  /// print('skipMaxResults: $skipMaxResults');
+  /// ```
+  Future<int> getARSkipMaxResults() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARSkipMaxResults');
+  }
+
+  /// With the skip on: codes are skipped only while the camera moves slower than this percent of the image's long
+  /// side per frame; faster, every code is read. Default is 5.
+  ///
+  /// [value]: The speed as a percent of the image per frame.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARSkipMaxSpeedPercent(5.0);
+  /// ```
+  Future<void> setARSkipMaxSpeedPercent(double value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARSkipMaxSpeedPercent', value);
+  }
+
+  /// Retrieves the camera speed (percent of the image's long side per frame) below which codes are skipped.
+  ///
+  /// Returns a [Future] that completes with a [double] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// double skipMaxSpeed = await _barkoder.getARSkipMaxSpeedPercent();
+  /// print('skipMaxSpeed: $skipMaxSpeed');
+  /// ```
+  Future<double> getARSkipMaxSpeedPercent() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARSkipMaxSpeedPercent');
+  }
+
+  /// With the skip on: codes are also skipped while the camera moves, as long as their look was confirmed in the
+  /// last 300 ms (a blurred look isn't, so a fast pan reads them again). False skips them only while the camera is
+  /// still. Default is false.
+  ///
+  /// [value]: A boolean indicating whether to skip codes while the camera moves.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARSkipLookWhileMoving(true);
+  /// ```
+  Future<void> setARSkipLookWhileMoving(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARSkipLookWhileMoving', value);
+  }
+
+  /// Retrieves whether codes are also skipped while the camera moves.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool lookWhileMoving = await _barkoder.getARSkipLookWhileMoving();
+  /// print('lookWhileMoving: $lookWhileMoving');
+  /// ```
+  Future<bool> getARSkipLookWhileMoving() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARSkipLookWhileMoving');
+  }
+
+  /// With the skip on: the box of a code the decoder skipped on its last frame is drawn a shade darker. Default is
+  /// false.
+  ///
+  /// [value]: A boolean indicating whether to draw skipped codes a shade darker.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARShowSkippedShade(false);
+  /// ```
+  Future<void> setARShowSkippedShade(bool value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARShowSkippedShade', value);
+  }
+
+  /// Retrieves whether the box of a skipped code is drawn a shade darker.
+  ///
+  /// Returns a [Future] that completes with a [bool] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// bool showSkippedShade = await _barkoder.getARShowSkippedShade();
+  /// print('showSkippedShade: $showSkippedShade');
+  /// ```
+  Future<bool> getARShowSkippedShade() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARShowSkippedShade');
+  }
+
+  /// Sets how far ahead (at most, in milliseconds) an AR box is drawn along its motion, making up for the camera's
+  /// delay. 0 draws it where its camera frame had it. Default is 120.
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARPredictionMaxMs(120);
+  /// ```
+  Future<void> setARPredictionMaxMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARPredictionMaxMs', value);
+  }
+
+  /// Sets AR mode's decoding timeout in milliseconds: a frame's decode stops after this long. Used instead of the
+  /// decoder's decoding timeout. 0 means no limit. Default is 400.
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setARDecodingTimeoutMs(400);
+  /// ```
+  Future<void> setARDecodingTimeoutMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setARDecodingTimeoutMs', value);
+  }
+
+  /// Retrieves how far ahead (at most, in milliseconds) an AR box is drawn along its motion.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int predictionMaxMs = await _barkoder.getARPredictionMaxMs();
+  /// print('predictionMaxMs: $predictionMaxMs');
+  /// ```
+  Future<int> getARPredictionMaxMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARPredictionMaxMs');
+  }
+
+  /// Retrieves AR mode's decoding timeout in milliseconds.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int decodingTimeoutMs = await _barkoder.getARDecodingTimeoutMs();
+  /// print('decodingTimeoutMs: $decodingTimeoutMs');
+  /// ```
+  Future<int> getARDecodingTimeoutMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getARDecodingTimeoutMs');
+  }
+
+  /// Sets the QR decoding effort: -1 by decoding speed (default), 0 to 3.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setQrEffort(1);
+  /// ```
+  Future<void> setQrEffort(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setQrEffort', value);
+  }
+
+  /// Retrieves the QR decoding effort.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int qrEffort = await _barkoder.getQrEffort();
+  /// print('qrEffort: $qrEffort');
+  /// ```
+  Future<int> getQrEffort() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getQrEffort');
+  }
+
+  /// Sets the QR module grid pass on unread 2D regions: -1 by decoding speed (default), 0 off, 1 to 3.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setQrSmartGrid(1);
+  /// ```
+  Future<void> setQrSmartGrid(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setQrSmartGrid', value);
+  }
+
+  /// Retrieves the QR module grid pass level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int qrSmartGrid = await _barkoder.getQrSmartGrid();
+  /// print('qrSmartGrid: $qrSmartGrid');
+  /// ```
+  Future<int> getQrSmartGrid() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getQrSmartGrid');
+  }
+
+  /// Sets QR deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setQrDeblur(1);
+  /// ```
+  Future<void> setQrDeblur(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setQrDeblur', value);
+  }
+
+  /// Retrieves the QR deblurring level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int qrDeblur = await _barkoder.getQrDeblur();
+  /// print('qrDeblur: $qrDeblur');
+  /// ```
+  Future<int> getQrDeblur() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getQrDeblur');
+  }
+
+  /// Sets the Datamatrix decoding effort: -1 by decoding speed (default), 0 to 2.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setDatamatrixEffort(1);
+  /// ```
+  Future<void> setDatamatrixEffort(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setDatamatrixEffort', value);
+  }
+
+  /// Retrieves the Datamatrix decoding effort.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int datamatrixEffort = await _barkoder.getDatamatrixEffort();
+  /// print('datamatrixEffort: $datamatrixEffort');
+  /// ```
+  Future<int> getDatamatrixEffort() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getDatamatrixEffort');
+  }
+
+  /// Sets the Datamatrix module grid pass on unread 2D regions: -1 by decoding speed (default), 0 off, 1 to 3.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setDatamatrixSmartGrid(1);
+  /// ```
+  Future<void> setDatamatrixSmartGrid(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setDatamatrixSmartGrid', value);
+  }
+
+  /// Retrieves the Datamatrix module grid pass level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int datamatrixSmartGrid = await _barkoder.getDatamatrixSmartGrid();
+  /// print('datamatrixSmartGrid: $datamatrixSmartGrid');
+  /// ```
+  Future<int> getDatamatrixSmartGrid() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getDatamatrixSmartGrid');
+  }
+
+  /// Sets Datamatrix deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setDatamatrixDeblur(1);
+  /// ```
+  Future<void> setDatamatrixDeblur(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setDatamatrixDeblur', value);
+  }
+
+  /// Retrieves the Datamatrix deblurring level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int datamatrixDeblur = await _barkoder.getDatamatrixDeblur();
+  /// print('datamatrixDeblur: $datamatrixDeblur');
+  /// ```
+  Future<int> getDatamatrixDeblur() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getDatamatrixDeblur');
+  }
+
+  /// Sets the PDF417 decoding effort (also MicroPDF417): -1 by decoding speed (default), 0 to 3.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setPdf417Effort(1);
+  /// ```
+  Future<void> setPdf417Effort(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setPdf417Effort', value);
+  }
+
+  /// Retrieves the PDF417 decoding effort.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int pdf417Effort = await _barkoder.getPdf417Effort();
+  /// print('pdf417Effort: $pdf417Effort');
+  /// ```
+  Future<int> getPdf417Effort() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getPdf417Effort');
+  }
+
+  /// Sets PDF417 deblurring for blurred symbols: 0 off (default), 1 fast to 3 best and slowest.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setPdf417Deblur(1);
+  /// ```
+  Future<void> setPdf417Deblur(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setPdf417Deblur', value);
+  }
+
+  /// Retrieves the PDF417 deblurring level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int pdf417Deblur = await _barkoder.getPdf417Deblur();
+  /// print('pdf417Deblur: $pdf417Deblur');
+  /// ```
+  Future<int> getPdf417Deblur() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getPdf417Deblur');
+  }
+
+  /// Sets the Aztec module grid pass on unread 2D regions (also Aztec Compact): -1 by decoding speed (default), 0
+  /// off, 1 to 3.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setAztecSmartGrid(1);
+  /// ```
+  Future<void> setAztecSmartGrid(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setAztecSmartGrid', value);
+  }
+
+  /// Retrieves the Aztec module grid pass level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int aztecSmartGrid = await _barkoder.getAztecSmartGrid();
+  /// print('aztecSmartGrid: $aztecSmartGrid');
+  /// ```
+  Future<int> getAztecSmartGrid() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getAztecSmartGrid');
+  }
+
+  /// Sets Aztec deblurring for blurred symbols (also Aztec Compact): 0 off (default), 1 to 2 best and slowest.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setAztecDeblur(1);
+  /// ```
+  Future<void> setAztecDeblur(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setAztecDeblur', value);
+  }
+
+  /// Retrieves the Aztec deblurring level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int aztecDeblur = await _barkoder.getAztecDeblur();
+  /// print('aztecDeblur: $aztecDeblur');
+  /// ```
+  Future<int> getAztecDeblur() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getAztecDeblur');
+  }
+
+  /// Sets Code 128 deblurring: 0 off, 1 fast, 2 normal, 3 slow.
+  ///
+  /// [value]: The level.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setCode128Deblur(1);
+  /// ```
+  Future<void> setCode128Deblur(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setCode128Deblur', value);
+  }
+
+  /// Sets the decoding timeout in milliseconds: a frame's decode stops after this long. 0 means no limit (default). AR mode uses setARDecodingTimeoutMs instead.
+  ///
+  /// [value]: The time in milliseconds.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setDecodingTimeoutMs(500);
+  /// ```
+  Future<void> setDecodingTimeoutMs(int value) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setDecodingTimeoutMs', value);
+  }
+
+  /// Retrieves the Code 128 deblurring level.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int code128Deblur = await _barkoder.getCode128Deblur();
+  /// print('code128Deblur: $code128Deblur');
+  /// ```
+  Future<int> getCode128Deblur() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getCode128Deblur');
+  }
+
+  /// Retrieves the decoding timeout in milliseconds.
+  ///
+  /// Returns a [Future] that completes with a [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int decodingTimeoutMs = await _barkoder.getDecodingTimeoutMs();
+  /// print('decodingTimeoutMs: $decodingTimeoutMs');
+  /// ```
+  Future<int> getDecodingTimeoutMs() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getDecodingTimeoutMs');
+  }
+
+  /// Registers a callback for the state of the scan layout Reset / Accept buttons (scan layouts in AR mode).
+  /// It's called whenever the buttons' state changes or a field is confirmed, also when the buttons are hidden
+  /// and with auto accept. Set the buttons up with [configureScanLayoutButtons].
+  ///
+  /// [handler]: Function that receives the [BarkoderScanLayoutState].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// _barkoder.onScanLayoutStateChanged((state) {
+  ///   print('Fields read: ${state.fieldsRead} of ${state.fieldCount}');
+  /// });
+  /// ```
+  void onScanLayoutStateChanged(void Function(BarkoderScanLayoutState state) handler) {
+    _scanLayoutStateSubscription?.cancel();
+    _scanLayoutStateSubscription = _uiEventsStream.listen((event) {
+      if (event is! String || !event.startsWith('{')) return;
+      final Map<String, dynamic> eventMap = json.decode(event);
+      if (eventMap['event'] == 'scanLayoutStateChanged') {
+        handler(BarkoderScanLayoutState.fromJson(eventMap));
+      }
+    });
+  }
+
+  /// Checks a scan layout without setting it.
+  ///
+  /// [layout]: The scan layout as one string.
+  ///
+  /// Returns a [Future] that completes with an empty string when the layout can be used, otherwise with what's
+  /// wrong with it.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// String error = await _barkoder.checkScanLayout(layoutJson);
+  /// print(error.isEmpty ? 'Layout is fine' : 'Layout error: $error');
+  /// ```
+  Future<String> checkScanLayout(String layout) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('checkScanLayout', layout);
+  }
+
+  /// Drops the scan layout label being collected; the next frame starts a new one. In AR mode this is the Reset
+  /// button.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.resetScanLayout();
+  /// ```
+  Future<void> resetScanLayout() {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('resetScanLayout');
+  }
+
+  /// Returns the scan layout label collected so far (once its required fields are read) and starts the next one.
+  /// In AR mode this is the Accept button.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.acceptScanLayout();
+  /// ```
+  Future<void> acceptScanLayout() {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('acceptScanLayout');
+  }
+
+  /// Configures the Reset / Accept buttons shown inside the preview for scan layouts in AR mode.
+  /// Every parameter is optional; one left out keeps its default. Color strings are hex (e.g., "#3472c9"), and
+  /// icon strings are Base64. Their state comes through [onScanLayoutStateChanged].
+  ///
+  /// [visible]: Show the buttons. False hides them so the app can draw its own; the state still comes.
+  /// [frame]: Position and size of the buttons in points, inside the scanner view. Default: at the bottom,
+  /// centred, about 80 % of the width, 46 points high.
+  /// [resetTitle], [acceptTitle]: Button titles. Default "Reset" and "Accept".
+  /// [resetIcon], [acceptIcon]: Button icons as Base64-encoded image strings.
+  /// [titleColor]: Title color; default white.
+  /// [resetColor]: Reset button color; default red.
+  /// [acceptColorWaiting]: Accept button color while required fields aren't read yet (the button is disabled);
+  /// default dark gray.
+  /// [acceptColorRequired]: Accept button color when the required fields are read but an optional one isn't;
+  /// default orange.
+  /// [acceptColorComplete]: Accept button color when every field is read; default green.
+  /// [cornerRadius]: Corner radius of the buttons in points. Default 12.
+  ///
+  Future<void> configureScanLayoutButtons({
+    bool? visible,
+    Rect? frame,
+    String? resetTitle,
+    String? acceptTitle,
+    String? resetIcon, // base64 string
+    String? acceptIcon, // base64 string
+    String? titleColor,
+    String? resetColor,
+    String? acceptColorWaiting,
+    String? acceptColorRequired,
+    String? acceptColorComplete,
+    double? cornerRadius,
+  }) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+        code: BarkoderErrors.barkoderViewNotMounted,
+        message: BarkoderErrors.barkodeViewNotMountedDesc,
+      ));
+    }
+
+    final Map<String, dynamic> arguments = {
+      'visible': visible,
+      'frame': frame != null
+          ? {'x': frame.left, 'y': frame.top, 'width': frame.width, 'height': frame.height}
+          : null,
+      'resetTitle': resetTitle,
+      'acceptTitle': acceptTitle,
+      'resetIcon': resetIcon,
+      'acceptIcon': acceptIcon,
+      'titleColor': titleColor,
+      'resetColor': resetColor,
+      'acceptColorWaiting': acceptColorWaiting,
+      'acceptColorRequired': acceptColorRequired,
+      'acceptColorComplete': acceptColorComplete,
+      'cornerRadius': cornerRadius,
+    };
+    arguments.removeWhere((key, value) => value == null);
+
+    return _methodChannel.invokeMethod('configureScanLayoutButtons', arguments);
+  }
+
+  /// Meters auto exposure on the middle of the region of interest instead of the camera's own metering.
+  ///
+  /// [sizePercent]: The metered area as a percent of the region (for example 30). 0 turns it off (default).
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setRoiExposureMetering(30);
+  /// ```
+  Future<void> setRoiExposureMetering(int sizePercent) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setRoiExposureMetering', sizePercent);
+  }
+
+  /// Sets the OCR Text recognition languages; the order is the priority. An empty list uses the recognizer's
+  /// defaults. [getAvailableTextLanguages] lists the codes this build accepts.
+  ///
+  /// [languages]: Language codes, for example ['en', 'de'].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setOcrTextLanguages(['en', 'de']);
+  /// ```
+  Future<void> setOcrTextLanguages(List<String> languages) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setOcrTextLanguages', languages);
+  }
+
+  /// Retrieves the OCR Text recognition languages.
+  ///
+  /// Returns a [Future] that completes with a [List<String>] of language codes.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// List<String> languages = await _barkoder.getOcrTextLanguages();
+  /// print('OCR languages: $languages');
+  /// ```
+  Future<List<String>> getOcrTextLanguages() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final languages = await _methodChannel.invokeMethod('getOcrTextLanguages');
+    return List<String>.from(languages ?? []);
+  }
+
+  /// Retrieves the OCR Text recognition languages this build can read, the codes [setOcrTextLanguages] accepts.
+  /// Empty without the OCR Text decoder.
+  ///
+  /// Returns a [Future] that completes with a [List<String>] of language codes.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// List<String> available = await _barkoder.getAvailableTextLanguages();
+  /// print('Available OCR languages: $available');
+  /// ```
+  Future<List<String>> getAvailableTextLanguages() async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final languages = await _methodChannel.invokeMethod('getAvailableTextLanguages');
+    return List<String>.from(languages ?? []);
+  }
+
+  /// Adds an ML model (a .bkm file) for the given type from a file path.
+  ///
+  /// [type]: The model type.
+  /// [path]: The path of the model file.
+  /// [name]: Optional name for the model.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult]: `result` is the model's index within its
+  /// type, -1 refused, -2 a model of another type; `error` has the reason.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult added = await _barkoder.addMLModelFile(BarkoderMLModelType.locator, modelPath);
+  /// print('Model index: ${added.result} ${added.error}');
+  /// ```
+  Future<BarkoderMLModelResult> addMLModelFile(BarkoderMLModelType type, String path, {String? name}) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('addMLModelFile', {'type': type.index, 'path': path, 'name': name});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Adds an ML model for the given type from its bytes.
+  ///
+  /// [type]: The model type.
+  /// [data]: The model's bytes.
+  /// [name]: Optional name for the model.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult], like [addMLModelFile].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult added = await _barkoder.addMLModelData(BarkoderMLModelType.locator, modelBytes);
+  /// print('Model index: ${added.result} ${added.error}');
+  /// ```
+  Future<BarkoderMLModelResult> addMLModelData(BarkoderMLModelType type, Uint8List data, {String? name}) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('addMLModelData', {'type': type.index, 'data': data, 'name': name});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Adds every ML model of the given type in a folder.
+  ///
+  /// [type]: The model type.
+  /// [path]: The path of the folder.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult]: `result` is how many models of that type
+  /// are now available, -1 when the folder can't be read; `error` lists the refused files.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult added = await _barkoder.addMLModelFolder(BarkoderMLModelType.locator, folderPath);
+  /// print('Models available: ${added.result}');
+  /// ```
+  Future<BarkoderMLModelResult> addMLModelFolder(BarkoderMLModelType type, String path) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('addMLModelFolder', {'type': type.index, 'path': path});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Selects the ML model of the given type by its index (0 = the built-in default).
+  ///
+  /// [type]: The model type.
+  /// [index]: The model's index within its type.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult]: `result` 0, or -1 with the reason in
+  /// `error` (the current model stays selected).
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult selected = await _barkoder.setMLModel(BarkoderMLModelType.locator, 1);
+  /// print('Selected: ${selected.result} ${selected.error}');
+  /// ```
+  Future<BarkoderMLModelResult> setMLModel(BarkoderMLModelType type, int index) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('setMLModel', {'type': type.index, 'index': index});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Selects the ML model of the given type by its name.
+  ///
+  /// [type]: The model type.
+  /// [name]: The model's name.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult], like [setMLModel].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult selected = await _barkoder.setMLModelByName(BarkoderMLModelType.locator, 'my_model');
+  /// print('Selected: ${selected.result} ${selected.error}');
+  /// ```
+  Future<BarkoderMLModelResult> setMLModelByName(BarkoderMLModelType type, String name) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('setMLModelByName', {'type': type.index, 'name': name});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Retrieves how many ML models of the given type there are (built-in plus added).
+  ///
+  /// [type]: The model type.
+  ///
+  /// Returns a [Future] that completes with an [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int count = await _barkoder.getMLModelCount(BarkoderMLModelType.locator);
+  /// print('Locator models: $count');
+  /// ```
+  Future<int> getMLModelCount(BarkoderMLModelType type) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getMLModelCount', type.index);
+  }
+
+  /// Retrieves information about the ML model of the given type at the given index (name, source, state, ...).
+  ///
+  /// [type]: The model type.
+  /// [index]: The model's index within its type.
+  ///
+  /// Returns a [Future] that completes with the model's information, or null for a wrong index.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// Map<String, dynamic>? info = await _barkoder.getMLModelInfo(BarkoderMLModelType.locator, 0);
+  /// print('Model: ${info?['name']}');
+  /// ```
+  Future<Map<String, dynamic>?> getMLModelInfo(BarkoderMLModelType type, int index) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final String? info = await _methodChannel.invokeMethod('getMLModelInfo', {'type': type.index, 'index': index});
+    return info != null ? json.decode(info) : null;
+  }
+
+  /// Retrieves the index of the selected ML model of the given type (0 = the built-in default, -1 when there is
+  /// no model of that type).
+  ///
+  /// [type]: The model type.
+  ///
+  /// Returns a [Future] that completes with an [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int selected = await _barkoder.getMLModel(BarkoderMLModelType.locator);
+  /// print('Selected locator model: $selected');
+  /// ```
+  Future<int> getMLModel(BarkoderMLModelType type) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getMLModel', type.index);
+  }
+
+  /// Sets how a 1D barcode type is read: the SDK's choice (default), by segments, along lines, or both. Barcode types
+  /// that aren't 1D ignore it. UPC-A / UPC-E / UPC-E1 / EAN-13 / EAN-8, ITF / ITF-14 and Code 39 / Code 32 share one
+  /// decoder each, which uses the union of their methods.
+  ///
+  /// [type]: The barcode type.
+  /// [method]: How it's read.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setBarcodeTypeDecodingMethod(BarcodeType.code128, BarkoderDecodingMethod.line);
+  /// ```
+  Future<void> setBarcodeTypeDecodingMethod(BarcodeType type, BarkoderDecodingMethod method) {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return _methodChannel.invokeMethod('setBarcodeTypeDecodingMethod', {'type': type.index, 'method': method.index});
+  }
+
+  /// Retrieves how a 1D barcode type is read.
+  ///
+  /// [type]: The barcode type.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderDecodingMethod].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderDecodingMethod method = await _barkoder.getBarcodeTypeDecodingMethod(BarcodeType.code128);
+  /// print('Code 128 decoding method: $method');
+  /// ```
+  Future<BarkoderDecodingMethod> getBarcodeTypeDecodingMethod(BarcodeType type) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final int method = await _methodChannel.invokeMethod('getBarcodeTypeDecodingMethod', type.index);
+    return BarkoderDecodingMethod.values[method];
+  }
+
+  /// Sets a custom option of the barKoder lib whose value is text ([setCustomOption] is for numbers).
+  ///
+  /// [option]: The option's name.
+  /// [value]: Its text.
+  ///
+  /// Returns a [Future] that completes with 0, or -1 when this lib doesn't know the option.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int result = await _barkoder.setCustomOptionString('option_name', 'value');
+  /// ```
+  Future<int> setCustomOptionString(String option, String value) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('setCustomOptionString', {'option': option, 'value': value});
+  }
+
+  /// Retrieves the text of a custom option set with [setCustomOptionString]; empty when the option isn't known or set.
+  ///
+  /// [option]: The option's name.
+  ///
+  /// Returns a [Future] that completes with a [String] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// String value = await _barkoder.getCustomOptionString('option_name');
+  /// ```
+  Future<String> getCustomOptionString(String option) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final String? value = await _methodChannel.invokeMethod('getCustomOptionString', option);
+    return value ?? '';
+  }
+
+  /// Sets a global option of the barKoder lib; it applies to every scanner in the app.
+  ///
+  /// [option]: The option.
+  /// [value]: Its value.
+  ///
+  /// Returns a [Future] that completes with the lib's result code.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// await _barkoder.setGlobalOption(BarkoderGlobalOption.maximumTotalThreads, 4);
+  /// ```
+  Future<int> setGlobalOption(BarkoderGlobalOption option, int value) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('setGlobalOption', {'option': option.value, 'value': value});
+  }
+
+  /// Retrieves a global option of the barKoder lib.
+  ///
+  /// [option]: The option.
+  ///
+  /// Returns a [Future] that completes with an [int] value.
+  ///
+  /// Example usage:
+  /// ```dart
+  /// int threads = await _barkoder.getGlobalOption(BarkoderGlobalOption.maximumTotalThreads);
+  /// ```
+  Future<int> getGlobalOption(BarkoderGlobalOption option) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    return await _methodChannel.invokeMethod('getGlobalOption', option.value);
+  }
+
+  /// Adds an ML model shipped inside the app: a Flutter asset (listed under `assets` in pubspec.yaml).
+  ///
+  /// [type]: The model type.
+  /// [assetPath]: The asset, as in pubspec.yaml (for example 'assets/models/my_model.bkm').
+  /// [name]: Optional name for the model.
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult], like [addMLModelFile].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult added = await _barkoder.addMLModelAsset(BarkoderMLModelType.locator, 'assets/models/my_model.bkm');
+  /// print('Model index: ${added.result} ${added.error}');
+  /// ```
+  Future<BarkoderMLModelResult> addMLModelAsset(BarkoderMLModelType type, String assetPath, {String? name}) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('addMLModelAsset', {'type': type.index, 'path': assetPath, 'name': name});
+    return BarkoderMLModelResult.fromMap(result);
+  }
+
+  /// Adds every ML model of the given type in a folder of the app's Flutter assets.
+  ///
+  /// [type]: The model type.
+  /// [assetFolder]: The folder, as in pubspec.yaml (for example 'assets/models').
+  ///
+  /// Returns a [Future] that completes with a [BarkoderMLModelResult], like [addMLModelFolder].
+  ///
+  /// Example usage:
+  /// ```dart
+  /// BarkoderMLModelResult added = await _barkoder.addMLModelAssets(BarkoderMLModelType.locator, 'assets/models');
+  /// print('Models available: ${added.result}');
+  /// ```
+  Future<BarkoderMLModelResult> addMLModelAssets(BarkoderMLModelType type, String assetFolder) async {
+    if (_isBarkoderViewNotMounted) {
+      return Future.error(PlatformException(
+          code: BarkoderErrors.barkoderViewNotMounted,
+          message: BarkoderErrors.barkodeViewNotMountedDesc));
+    }
+
+    final result = await _methodChannel.invokeMethod('addMLModelAssets', {'type': type.index, 'path': assetFolder});
+    return BarkoderMLModelResult.fromMap(result);
   }
 }

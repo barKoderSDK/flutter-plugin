@@ -103,6 +103,32 @@ class Util {
         return Int("FF" + hex, radix: 16)
     }
     
+    // The state of the scan layout buttons as JSON, for the UI events stream. The label is a decoder result like
+    // the ones in the scanning results
+    static func scanLayoutStateToJsonString(_ state: BarkoderScanLayoutState) -> String? {
+        var label: Any = NSNull()
+        if let decoderResult = state.label,
+           let resultsString = barkoderResultsToJsonString([decoderResult], thumbnails: nil, image: nil),
+           let resultsData = resultsString.data(using: .utf8),
+           let results = try? JSONSerialization.jsonObject(with: resultsData) as? [String: Any],
+           let decoderResults = results["decoderResults"] as? [Any],
+           let first = decoderResults.first {
+            label = first
+        }
+        
+        let stateJson: [String: Any] = [
+            "event": "scanLayoutStateChanged",
+            "acceptState": state.acceptState.rawValue,
+            "canReset": state.canReset,
+            "fieldsRead": state.fieldsRead,
+            "fieldCount": state.fieldCount,
+            "missing": state.missing,
+            "label": label
+        ]
+        guard let stateData = try? JSONSerialization.data(withJSONObject: stateJson) else { return nil }
+        return String(data: stateData, encoding: .utf8)
+    }
+    
     // Decode base64 image
     static func image(fromBase64 input: String?) -> UIImage? {
         guard var s = input?.trimmingCharacters(in: .whitespacesAndNewlines),

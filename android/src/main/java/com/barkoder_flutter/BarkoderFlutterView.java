@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 
 import com.barkoder.Barkoder;
@@ -22,10 +25,13 @@ import com.barkoder.overlaymanager.BarkoderAROverlayRefresh;
 import org.json.JSONObject;
 
 import java.lang.ref.SoftReference;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.flutter.FlutterInjector;
 import io.flutter.plugin.common.BinaryMessenger;
 import io.flutter.plugin.common.EventChannel;
 import io.flutter.plugin.common.MethodCall;
@@ -374,9 +380,6 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
             case "setResultConfirmationMinDurationMs":
                 setResultConfirmationMinDurationMs((int) call.arguments, result);
                 break;
-            case "setResultConfirmationResetOnNewBarcodeMs":
-                setResultConfirmationResetOnNewBarcodeMs((int) call.arguments, result);
-                break;
             case "setUpcEanDeblurEnabled":
                 setUpcEanDeblurEnabled((boolean) call.arguments, result);
                 break;
@@ -436,9 +439,6 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 break;
             case "getResultConfirmationMinDurationMs":
                 getResultConfirmationMinDurationMs(result);
-                break;
-            case "getResultConfirmationResetOnNewBarcodeMs":
-                getResultConfirmationResetOnNewBarcodeMs(result);
                 break;
             case "getMulticodeCachingEnabled":
                 getMulticodeCachingEnabled(result);
@@ -691,6 +691,300 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 break;
             case "getDeviceId":
                 getDeviceId(result);
+                break;
+            case "setLocationCornerRadius":
+                setLocationCornerRadius((double) call.arguments, result);
+                break;
+            case "setShowFrameCandidates":
+                setShowFrameCandidates((boolean) call.arguments, result);
+                break;
+            case "setAutoBoostEnabled":
+                setAutoBoostEnabled((boolean) call.arguments, result);
+                break;
+            case "setResultConfirmationResetOnNewBarcodeMs":
+                setResultConfirmationResetOnNewBarcodeMs((int) call.arguments, result);
+                break;
+            case "setScanLayout":
+                setScanLayout((String) call.arguments, result);
+                break;
+            case "setARUseGyroscope":
+                setARUseGyroscope((boolean) call.arguments, result);
+                break;
+            case "setARHideOutsideScanArea":
+                setARHideOutsideScanArea((boolean) call.arguments, result);
+                break;
+            case "setARCornerRadius":
+                setARCornerRadius((double) call.arguments, result);
+                break;
+            case "setARScanLayoutAutoAccept":
+                setARScanLayoutAutoAccept((boolean) call.arguments, result);
+                break;
+            case "setARScanLayoutTextInside":
+                setARScanLayoutTextInside((boolean) call.arguments, result);
+                break;
+            case "setARLocationTransitionAcceleration":
+                setARLocationTransitionAcceleration((double) call.arguments, result);
+                break;
+            case "setARLocationTransitionDeceleration":
+                setARLocationTransitionDeceleration((double) call.arguments, result);
+                break;
+            case "setARAppearDurationMs":
+                setARAppearDurationMs((int) call.arguments, result);
+                break;
+            case "setARAppearStartPercent":
+                setARAppearStartPercent((int) call.arguments, result);
+                break;
+            case "setARAppearCurve":
+                setARAppearCurve((int) call.arguments, result);
+                break;
+            case "setARRevealMaxSpeedPercent":
+                setARRevealMaxSpeedPercent((double) call.arguments, result);
+                break;
+            case "setARGlideMaxJump":
+                setARGlideMaxJump((double) call.arguments, result);
+                break;
+            case "setARSkipTrackedRegions":
+                setARSkipTrackedRegions((boolean) call.arguments, result);
+                break;
+            case "setARSkipRefreshMs":
+                setARSkipRefreshMs((int) call.arguments, result);
+                break;
+            case "setARSkipMaxResults":
+                setARSkipMaxResults((int) call.arguments, result);
+                break;
+            case "setARSkipMaxSpeedPercent":
+                setARSkipMaxSpeedPercent((double) call.arguments, result);
+                break;
+            case "setARSkipLookWhileMoving":
+                setARSkipLookWhileMoving((boolean) call.arguments, result);
+                break;
+            case "setARShowSkippedShade":
+                setARShowSkippedShade((boolean) call.arguments, result);
+                break;
+            case "setARPredictionMaxMs":
+                setARPredictionMaxMs((int) call.arguments, result);
+                break;
+            case "setARDecodingTimeoutMs":
+                setARDecodingTimeoutMs((int) call.arguments, result);
+                break;
+            case "setQrEffort":
+                setQrEffort((int) call.arguments, result);
+                break;
+            case "setQrSmartGrid":
+                setQrSmartGrid((int) call.arguments, result);
+                break;
+            case "setQrDeblur":
+                setQrDeblur((int) call.arguments, result);
+                break;
+            case "setDatamatrixEffort":
+                setDatamatrixEffort((int) call.arguments, result);
+                break;
+            case "setDatamatrixSmartGrid":
+                setDatamatrixSmartGrid((int) call.arguments, result);
+                break;
+            case "setDatamatrixDeblur":
+                setDatamatrixDeblur((int) call.arguments, result);
+                break;
+            case "setPdf417Effort":
+                setPdf417Effort((int) call.arguments, result);
+                break;
+            case "setPdf417Deblur":
+                setPdf417Deblur((int) call.arguments, result);
+                break;
+            case "setAztecSmartGrid":
+                setAztecSmartGrid((int) call.arguments, result);
+                break;
+            case "setAztecDeblur":
+                setAztecDeblur((int) call.arguments, result);
+                break;
+            case "setCode128Deblur":
+                setCode128Deblur((int) call.arguments, result);
+                break;
+            case "setDecodingTimeoutMs":
+                setDecodingTimeoutMs((int) call.arguments, result);
+                break;
+            case "getLocationCornerRadius":
+                getLocationCornerRadius(result);
+                break;
+            case "getShowFrameCandidates":
+                getShowFrameCandidates(result);
+                break;
+            case "isAutoBoostEnabled":
+                isAutoBoostEnabled(result);
+                break;
+            case "getResultConfirmationResetOnNewBarcodeMs":
+                getResultConfirmationResetOnNewBarcodeMs(result);
+                break;
+            case "getScanLayout":
+                getScanLayout(result);
+                break;
+            case "getARUseGyroscope":
+                getARUseGyroscope(result);
+                break;
+            case "getARHideOutsideScanArea":
+                getARHideOutsideScanArea(result);
+                break;
+            case "getARCornerRadius":
+                getARCornerRadius(result);
+                break;
+            case "getARScanLayoutAutoAccept":
+                getARScanLayoutAutoAccept(result);
+                break;
+            case "getARScanLayoutTextInside":
+                getARScanLayoutTextInside(result);
+                break;
+            case "getARLocationTransitionAcceleration":
+                getARLocationTransitionAcceleration(result);
+                break;
+            case "getARLocationTransitionDeceleration":
+                getARLocationTransitionDeceleration(result);
+                break;
+            case "getARAppearDurationMs":
+                getARAppearDurationMs(result);
+                break;
+            case "getARAppearStartPercent":
+                getARAppearStartPercent(result);
+                break;
+            case "getARAppearCurve":
+                getARAppearCurve(result);
+                break;
+            case "getARRevealMaxSpeedPercent":
+                getARRevealMaxSpeedPercent(result);
+                break;
+            case "getARGlideMaxJump":
+                getARGlideMaxJump(result);
+                break;
+            case "getARSkipTrackedRegions":
+                getARSkipTrackedRegions(result);
+                break;
+            case "getARSkipRefreshMs":
+                getARSkipRefreshMs(result);
+                break;
+            case "getARSkipMaxResults":
+                getARSkipMaxResults(result);
+                break;
+            case "getARSkipMaxSpeedPercent":
+                getARSkipMaxSpeedPercent(result);
+                break;
+            case "getARSkipLookWhileMoving":
+                getARSkipLookWhileMoving(result);
+                break;
+            case "getARShowSkippedShade":
+                getARShowSkippedShade(result);
+                break;
+            case "getARPredictionMaxMs":
+                getARPredictionMaxMs(result);
+                break;
+            case "getARDecodingTimeoutMs":
+                getARDecodingTimeoutMs(result);
+                break;
+            case "getQrEffort":
+                getQrEffort(result);
+                break;
+            case "getQrSmartGrid":
+                getQrSmartGrid(result);
+                break;
+            case "getQrDeblur":
+                getQrDeblur(result);
+                break;
+            case "getDatamatrixEffort":
+                getDatamatrixEffort(result);
+                break;
+            case "getDatamatrixSmartGrid":
+                getDatamatrixSmartGrid(result);
+                break;
+            case "getDatamatrixDeblur":
+                getDatamatrixDeblur(result);
+                break;
+            case "getPdf417Effort":
+                getPdf417Effort(result);
+                break;
+            case "getPdf417Deblur":
+                getPdf417Deblur(result);
+                break;
+            case "getAztecSmartGrid":
+                getAztecSmartGrid(result);
+                break;
+            case "getAztecDeblur":
+                getAztecDeblur(result);
+                break;
+            case "getCode128Deblur":
+                getCode128Deblur(result);
+                break;
+            case "getDecodingTimeoutMs":
+                getDecodingTimeoutMs(result);
+                break;
+            case "checkScanLayout":
+                checkScanLayout((String) call.arguments, result);
+                break;
+            case "resetScanLayout":
+                resetScanLayout(result);
+                break;
+            case "acceptScanLayout":
+                acceptScanLayout(result);
+                break;
+            case "configureScanLayoutButtons":
+                configureScanLayoutButtons(call, result);
+                break;
+            case "setRoiExposureMetering":
+                setRoiExposureMetering((int) call.arguments, result);
+                break;
+            case "setOcrTextLanguages":
+                setOcrTextLanguages(call.arguments(), result);
+                break;
+            case "getOcrTextLanguages":
+                getOcrTextLanguages(result);
+                break;
+            case "getAvailableTextLanguages":
+                getAvailableTextLanguages(result);
+                break;
+            case "addMLModelFile":
+                addMLModelFile(call, result);
+                break;
+            case "addMLModelData":
+                addMLModelData(call, result);
+                break;
+            case "addMLModelFolder":
+                addMLModelFolder(call, result);
+                break;
+            case "setMLModel":
+                setMLModel(call, result);
+                break;
+            case "setMLModelByName":
+                setMLModelByName(call, result);
+                break;
+            case "getMLModelCount":
+                getMLModelCount((int) call.arguments, result);
+                break;
+            case "getMLModelInfo":
+                getMLModelInfo(call, result);
+                break;
+            case "getMLModel":
+                getMLModel((int) call.arguments, result);
+                break;
+            case "setBarcodeTypeDecodingMethod":
+                setBarcodeTypeDecodingMethod(call.argument("type"), call.argument("method"), result);
+                break;
+            case "getBarcodeTypeDecodingMethod":
+                getBarcodeTypeDecodingMethod((int) call.arguments, result);
+                break;
+            case "setCustomOptionString":
+                setCustomOptionString(call.argument("option"), call.argument("value"), result);
+                break;
+            case "getCustomOptionString":
+                getCustomOptionString((String) call.arguments, result);
+                break;
+            case "setGlobalOption":
+                setGlobalOption(call.argument("option"), call.argument("value"), result);
+                break;
+            case "getGlobalOption":
+                getGlobalOption((int) call.arguments, result);
+                break;
+            case "addMLModelAsset":
+                addMLModelAsset(call, result);
+                break;
+            case "addMLModelAssets":
+                addMLModelAssets(call, result);
                 break;
             default:
                 result.notImplemented();
@@ -1038,7 +1332,9 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Code39.ordinal() ||
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Codabar.ordinal() ||
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Code11.ordinal() ||
-                barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal()) {
+                barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal() ||
+                barcodeTypeOrdinal == Barkoder.DecoderType.Pharmacode.getValue() ||
+                barcodeTypeOrdinal == Barkoder.DecoderType.PharmacodeTwoTrack.getValue()) {
             try {
                 final Barkoder.SpecificConfig specificConfig = Util.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
                         bkdView.config.getDecoderConfig());
@@ -1062,7 +1358,9 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Code39.ordinal() ||
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Codabar.ordinal() ||
                 barcodeTypeOrdinal == Barkoder.BarcodeType.Code11.ordinal() ||
-                barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal()) {
+                barcodeTypeOrdinal == Barkoder.BarcodeType.Msi.ordinal() ||
+                barcodeTypeOrdinal == Barkoder.DecoderType.Pharmacode.getValue() ||
+                barcodeTypeOrdinal == Barkoder.DecoderType.PharmacodeTwoTrack.getValue()) {
             try {
                 final Barkoder.SpecificConfig specificConfig = Util.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
                         bkdView.config.getDecoderConfig());
@@ -1235,12 +1533,6 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
 
     private void setResultConfirmationMinDurationMs(int resultConfirmationMinDurationMs, MethodChannel.Result methodResult) {
         bkdView.config.setResultConfirmationMinDurationMs(resultConfirmationMinDurationMs);
-
-        methodResult.success(null);
-    }
-
-    private void setResultConfirmationResetOnNewBarcodeMs(int value, MethodChannel.Result methodResult) {
-        bkdView.config.setResultConfirmationResetOnNewBarcodeMs(value);
 
         methodResult.success(null);
     }
@@ -1814,10 +2106,6 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
         methodResult.success(bkdView.config.getResultConfirmationMinDurationMs());
     }
 
-    private void getResultConfirmationResetOnNewBarcodeMs(MethodChannel.Result methodResult) {
-        methodResult.success(bkdView.config.getResultConfirmationResetOnNewBarcodeMs());
-    }
-
     private void getMulticodeCachingEnabled(MethodChannel.Result methodResult) {
         methodResult.success(BarkoderConfig.IsMulticodeCachingEnabled());
     }
@@ -1945,9 +2233,641 @@ class BarkoderFlutterView implements PlatformView, MethodChannel.MethodCallHandl
                 this.bkdView.getContext());
     }
 
+    private void setLocationCornerRadius(double value, MethodChannel.Result methodResult) {
+        bkdView.config.locationCornerRadius = (float) value;
+
+        methodResult.success(null);
+    }
+
+    private void setShowFrameCandidates(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.showFrameCandidates(value);
+
+        methodResult.success(null);
+    }
+
+    private void setAutoBoostEnabled(boolean value, MethodChannel.Result methodResult) {
+        BarkoderConfig.SetAutoBoostEnabled(value);
+
+        methodResult.success(null);
+    }
+
+    private void setResultConfirmationResetOnNewBarcodeMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.setResultConfirmationResetOnNewBarcodeMs(value);
+
+        methodResult.success(null);
+    }
+
+    private void setScanLayout(String value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().scanLayout = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARUseGyroscope(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setUseGyroscope(value);
+
+        methodResult.success(null);
+    }
+
+    private void setARHideOutsideScanArea(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setHideOutsideScanArea(value);
+
+        methodResult.success(null);
+    }
+
+    private void setARCornerRadius(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().cornerRadius = (float) value;
+
+        methodResult.success(null);
+    }
+
+    private void setARScanLayoutAutoAccept(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setScanLayoutAutoAccept(value);
+
+        methodResult.success(null);
+    }
+
+    private void setARScanLayoutTextInside(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setScanLayoutTextInside(value);
+
+        methodResult.success(null);
+    }
+
+    private void setARLocationTransitionAcceleration(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setLocationTransitionAcceleration((float) value);
+
+        methodResult.success(null);
+    }
+
+    private void setARLocationTransitionDeceleration(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().setLocationTransitionDeceleration((float) value);
+
+        methodResult.success(null);
+    }
+
+    private void setARAppearDurationMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().appearDurationMs = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARAppearStartPercent(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().appearStartPercent = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARAppearCurve(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().appearCurve = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARRevealMaxSpeedPercent(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().revealMaxSpeedPercent = (float) value;
+
+        methodResult.success(null);
+    }
+
+    private void setARGlideMaxJump(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().glideMaxJump = (float) value;
+
+        methodResult.success(null);
+    }
+
+    private void setARSkipTrackedRegions(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().skipTrackedRegions = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARSkipRefreshMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().skipRefreshMs = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARSkipMaxResults(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().skipMaxResults = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARSkipMaxSpeedPercent(double value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().skipMaxSpeedPercent = (float) value;
+
+        methodResult.success(null);
+    }
+
+    private void setARSkipLookWhileMoving(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().skipLookWhileMoving = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARShowSkippedShade(boolean value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().showSkippedShade = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARPredictionMaxMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().predictionMaxMs = value;
+
+        methodResult.success(null);
+    }
+
+    private void setARDecodingTimeoutMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getArConfig().decodingTimeoutMs = value;
+
+        methodResult.success(null);
+    }
+
+    private void setQrEffort(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().QR.effort = value;
+
+        methodResult.success(null);
+    }
+
+    private void setQrSmartGrid(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().QR.smartGrid = value;
+
+        methodResult.success(null);
+    }
+
+    private void setQrDeblur(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().QR.deblur = value;
+
+        methodResult.success(null);
+    }
+
+    private void setDatamatrixEffort(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().Datamatrix.effort = value;
+
+        methodResult.success(null);
+    }
+
+    private void setDatamatrixSmartGrid(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().Datamatrix.smartGrid = value;
+
+        methodResult.success(null);
+    }
+
+    private void setDatamatrixDeblur(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().Datamatrix.deblur = value;
+
+        methodResult.success(null);
+    }
+
+    private void setPdf417Effort(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().PDF417.effort = value;
+
+        methodResult.success(null);
+    }
+
+    private void setPdf417Deblur(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().PDF417.deblur = value;
+
+        methodResult.success(null);
+    }
+
+    private void setAztecSmartGrid(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().Aztec.smartGrid = value;
+
+        methodResult.success(null);
+    }
+
+    private void setAztecDeblur(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().Aztec.deblur = value;
+
+        methodResult.success(null);
+    }
+
+    private void setCode128Deblur(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().code128Deblur = value;
+
+        methodResult.success(null);
+    }
+
+    private void setDecodingTimeoutMs(int value, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().decodingTimeoutMs = value;
+
+        methodResult.success(null);
+    }
+
+    private void getLocationCornerRadius(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.locationCornerRadius);
+    }
+
+    private void getShowFrameCandidates(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.isShowFrameCandidatesEnabled());
+    }
+
+    private void isAutoBoostEnabled(MethodChannel.Result methodResult) {
+        methodResult.success(BarkoderConfig.IsAutoBoostEnabled());
+    }
+
+    private void getResultConfirmationResetOnNewBarcodeMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getResultConfirmationResetOnNewBarcodeMs());
+    }
+
+    private void getScanLayout(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().scanLayout);
+    }
+
+    private void getARUseGyroscope(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().isUseGyroscope());
+    }
+
+    private void getARHideOutsideScanArea(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().isHideOutsideScanArea());
+    }
+
+    private void getARCornerRadius(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().cornerRadius);
+    }
+
+    private void getARScanLayoutAutoAccept(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().isScanLayoutAutoAccept());
+    }
+
+    private void getARScanLayoutTextInside(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().isScanLayoutTextInside());
+    }
+
+    private void getARLocationTransitionAcceleration(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().getLocationTransitionAcceleration());
+    }
+
+    private void getARLocationTransitionDeceleration(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().getLocationTransitionDeceleration());
+    }
+
+    private void getARAppearDurationMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().appearDurationMs);
+    }
+
+    private void getARAppearStartPercent(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().appearStartPercent);
+    }
+
+    private void getARAppearCurve(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().appearCurve);
+    }
+
+    private void getARRevealMaxSpeedPercent(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().revealMaxSpeedPercent);
+    }
+
+    private void getARGlideMaxJump(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().glideMaxJump);
+    }
+
+    private void getARSkipTrackedRegions(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().skipTrackedRegions);
+    }
+
+    private void getARSkipRefreshMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().skipRefreshMs);
+    }
+
+    private void getARSkipMaxResults(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().skipMaxResults);
+    }
+
+    private void getARSkipMaxSpeedPercent(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().skipMaxSpeedPercent);
+    }
+
+    private void getARSkipLookWhileMoving(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().skipLookWhileMoving);
+    }
+
+    private void getARShowSkippedShade(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().showSkippedShade);
+    }
+
+    private void getARPredictionMaxMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().predictionMaxMs);
+    }
+
+    private void getARDecodingTimeoutMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getArConfig().decodingTimeoutMs);
+    }
+
+    private void getQrEffort(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().QR.effort);
+    }
+
+    private void getQrSmartGrid(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().QR.smartGrid);
+    }
+
+    private void getQrDeblur(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().QR.deblur);
+    }
+
+    private void getDatamatrixEffort(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().Datamatrix.effort);
+    }
+
+    private void getDatamatrixSmartGrid(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().Datamatrix.smartGrid);
+    }
+
+    private void getDatamatrixDeblur(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().Datamatrix.deblur);
+    }
+
+    private void getPdf417Effort(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().PDF417.effort);
+    }
+
+    private void getPdf417Deblur(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().PDF417.deblur);
+    }
+
+    private void getAztecSmartGrid(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().Aztec.smartGrid);
+    }
+
+    private void getAztecDeblur(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().Aztec.deblur);
+    }
+
+    private void getCode128Deblur(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().code128Deblur);
+    }
+
+    private void getDecodingTimeoutMs(MethodChannel.Result methodResult) {
+        methodResult.success(bkdView.config.getDecoderConfig().decodingTimeoutMs);
+    }
+
+    private void checkScanLayout(String layout, MethodChannel.Result methodResult) {
+        methodResult.success(Barkoder.CheckScanLayout(layout));
+    }
+
+    private void resetScanLayout(MethodChannel.Result methodResult) {
+        bkdView.resetScanLayout();
+
+        methodResult.success(null);
+    }
+
+    private void acceptScanLayout(MethodChannel.Result methodResult) {
+        bkdView.acceptScanLayout();
+
+        methodResult.success(null);
+    }
+
+    private void configureScanLayoutButtons(MethodCall call, MethodChannel.Result methodResult) {
+        Boolean visible = call.argument("visible");
+
+        // The frame and corner radius come in points; the SDK lays the buttons out in pixels
+        float density = bkdView.getResources().getDisplayMetrics().density;
+        RectF frame = null;
+        Map<String, Object> frameMap = call.argument("frame");
+        if (frameMap != null) {
+            float x = ((Number) frameMap.get("x")).floatValue();
+            float y = ((Number) frameMap.get("y")).floatValue();
+            float width = ((Number) frameMap.get("width")).floatValue();
+            float height = ((Number) frameMap.get("height")).floatValue();
+            frame = new RectF(x * density, y * density, (x + width) * density, (y + height) * density);
+        }
+
+        // A null title or icon, and a 0 color, keep the SDK's default
+        String[] titles = { call.argument("resetTitle"), call.argument("acceptTitle") };
+        Drawable[] icons = { drawableOrNull(call.argument("resetIcon")), drawableOrNull(call.argument("acceptIcon")) };
+        int titleColor = colorOrDefault(call.argument("titleColor"));
+        int[] colors = {
+                colorOrDefault(call.argument("resetColor")),
+                colorOrDefault(call.argument("acceptColorWaiting")),
+                colorOrDefault(call.argument("acceptColorRequired")),
+                colorOrDefault(call.argument("acceptColorComplete"))
+        };
+        Double cornerRadius = call.argument("cornerRadius");
+        float cornerRadiusPixels = cornerRadius != null ? cornerRadius.floatValue() * density : -1f;
+
+        bkdView.configureScanLayoutButtons(visible == null || visible, frame, titles, icons, titleColor, colors, cornerRadiusPixels,
+                state -> {
+                    if (uiEventsEventSink != null) {
+                        uiEventsEventSink.success(Util.scanLayoutStateToJsonString(state));
+                    }
+                });
+
+        methodResult.success(null);
+    }
+
+    private void setRoiExposureMetering(int sizePercent, MethodChannel.Result methodResult) {
+        bkdView.setROIExposureMetering(sizePercent);
+
+        methodResult.success(null);
+    }
+
+    private void setOcrTextLanguages(List<String> languages, MethodChannel.Result methodResult) {
+        bkdView.config.getDecoderConfig().OCRText.languages = languages.toArray(new String[0]);
+
+        methodResult.success(null);
+    }
+
+    private void getOcrTextLanguages(MethodChannel.Result methodResult) {
+        String[] languages = bkdView.config.getDecoderConfig().OCRText.languages;
+        methodResult.success(languages != null ? Arrays.asList(languages) : new ArrayList<String>());
+    }
+
+    private void getAvailableTextLanguages(MethodChannel.Result methodResult) {
+        String[] languages = Barkoder.GetAvailableTextLanguages();
+        methodResult.success(languages != null ? Arrays.asList(languages) : new ArrayList<String>());
+    }
+
+    private void addMLModelFile(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.AddMLModelFile(mlModelTypeOf(call.argument("type")), call.argument("path"), call.argument("name"), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void addMLModelData(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.AddMLModelData(mlModelTypeOf(call.argument("type")), call.argument("data"), call.argument("name"), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void addMLModelFolder(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.AddMLModelFolder(mlModelTypeOf(call.argument("type")), call.argument("path"), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void setMLModel(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        Integer index = call.argument("index");
+        int result = Barkoder.SetMLModel(mlModelTypeOf(call.argument("type")), index, error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void setMLModelByName(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.SetMLModelByName(mlModelTypeOf(call.argument("type")), call.argument("name"), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void getMLModelCount(int type, MethodChannel.Result methodResult) {
+        methodResult.success(Barkoder.GetMLModelCount(mlModelTypeOf(type)));
+    }
+
+    private void getMLModelInfo(MethodCall call, MethodChannel.Result methodResult) {
+        Integer index = call.argument("index");
+        // The SDK gives the model's information as JSON, which Dart decodes; null for a wrong index
+        String info = Barkoder.GetMLModelInfo(mlModelTypeOf(call.argument("type")), index);
+        methodResult.success(info != null && !info.isEmpty() ? info : null);
+    }
+
+    private void getMLModel(int type, MethodChannel.Result methodResult) {
+        methodResult.success(Barkoder.GetMLModel(mlModelTypeOf(type)));
+    }
+
+    private void setBarcodeTypeDecodingMethod(Integer barcodeTypeOrdinal, Integer method, MethodChannel.Result methodResult) {
+        Barkoder.DecodingMethod decodingMethod = decodingMethodOf(method);
+        if (barcodeTypeOrdinal == null) {
+            throw new IllegalArgumentException("Missing or invalid argument: type");
+        }
+
+        try {
+            final Barkoder.SpecificConfig specificConfig = Util.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
+                    bkdView.config.getDecoderConfig());
+
+            if (specificConfig != null) {
+                specificConfig.decodingMethod = decodingMethod;
+                methodResult.success(null);
+            } else {
+                sendErrorResult(BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED, null, methodResult);
+            }
+        } catch (Exception ex) {
+            sendErrorResult(BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED, ex.getMessage(), methodResult);
+        }
+    }
+
+    private void getBarcodeTypeDecodingMethod(int barcodeTypeOrdinal, MethodChannel.Result methodResult) {
+        try {
+            final Barkoder.SpecificConfig specificConfig = Util.getSpecificConfigRefFromBarcodeTypeOrdinal(barcodeTypeOrdinal,
+                    bkdView.config.getDecoderConfig());
+
+            if (specificConfig != null) {
+                methodResult.success(decodingMethodValue(specificConfig.decodingMethod));
+            } else {
+                sendErrorResult(BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED, null, methodResult);
+            }
+        } catch (Exception ex) {
+            sendErrorResult(BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED, ex.getMessage(), methodResult);
+        }
+    }
+
+    private void setCustomOptionString(String option, String value, MethodChannel.Result methodResult) {
+        if (option == null || value == null) {
+            throw new IllegalArgumentException("Missing or invalid argument: option, value");
+        }
+
+        methodResult.success(Barkoder.SetCustomOptionString(bkdView.config.getDecoderConfig(), option, value));
+    }
+
+    private void getCustomOptionString(String option, MethodChannel.Result methodResult) {
+        if (option == null) {
+            throw new IllegalArgumentException("Missing or invalid argument: option");
+        }
+
+        String value = Barkoder.GetCustomOptionString(bkdView.config.getDecoderConfig(), option);
+        methodResult.success(value != null ? value : "");
+    }
+
+    private void setGlobalOption(Integer option, Integer value, MethodChannel.Result methodResult) {
+        if (value == null) {
+            throw new IllegalArgumentException("Missing or invalid argument: value");
+        }
+
+        methodResult.success(Barkoder.SetGlobalOption(globalOptionOf(option), value));
+    }
+
+    private void getGlobalOption(int option, MethodChannel.Result methodResult) {
+        methodResult.success(Barkoder.GetGlobalOption(globalOptionOf(option)));
+    }
+
+    private void addMLModelAsset(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.AddMLModelAsset(bkdView.getContext(), mlModelTypeOf(call.argument("type")),
+                flutterAssetKey(call.argument("path")), call.argument("name"), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    private void addMLModelAssets(MethodCall call, MethodChannel.Result methodResult) {
+        StringBuilder error = new StringBuilder();
+        int result = Barkoder.AddMLModelAssets(bkdView.getContext(), mlModelTypeOf(call.argument("type")),
+                flutterAssetKey(call.argument("path")), error);
+        methodResult.success(mlModelResult(result, error));
+    }
+
+    // How a 1D barcode type is read, by its number (BarkoderDecodingMethod in Dart)
+    private static Barkoder.DecodingMethod decodingMethodOf(Integer value) {
+        Barkoder.DecodingMethod[] methods = Barkoder.DecodingMethod.values();
+        if (value == null || value < 0 || value >= methods.length) {
+            throw new IllegalArgumentException("Missing or invalid argument: method");
+        }
+        return methods[value];
+    }
+
+    private static int decodingMethodValue(Barkoder.DecodingMethod method) {
+        return method != null ? method.ordinal() : 0;
+    }
+
+    // A global option of the lib by its number (BarkoderGlobalOption in Dart)
+    private static int globalOptionOf(Integer value) {
+        if (value == null || value < Barkoder.Config.GlobalOption_SetMaximumThreads
+                || value > Barkoder.Config.GlobalOption_SetMaximumTotalThreads) {
+            throw new IllegalArgumentException("Missing or invalid argument: option");
+        }
+        return value;
+    }
+
+    // A Flutter asset (as in pubspec.yaml), as Flutter packs it in the APK's assets
+    private static String flutterAssetKey(String path) {
+        if (path == null) {
+            throw new IllegalArgumentException("Missing or invalid argument: path");
+        }
+        return FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(path);
+    }
+
     //endregion Methods
 
     //region Helper f-ons
+
+    // The ML model type by its number (BarkoderMLModelType's index in Dart)
+    private static Barkoder.BKModelType mlModelTypeOf(Integer value) {
+        if (value != null) {
+            for (Barkoder.BKModelType type : Barkoder.BKModelType.values()) {
+                if (type.getValue() == value) {
+                    return type;
+                }
+            }
+        }
+        throw new IllegalArgumentException("Missing or invalid argument: type");
+    }
+
+    // The result of an ML model call: the SDK's number and its error text
+    private static Map<String, Object> mlModelResult(int result, StringBuilder error) {
+        Map<String, Object> resultMap = new HashMap<>();
+        resultMap.put("result", result);
+        resultMap.put("error", error.toString());
+        return resultMap;
+    }
+
+    // A hex color, or 0 (the SDK's default) when it's missing or not a color
+    private static int colorOrDefault(String hexColor) {
+        Integer color = Util.hexColorToIntColorOrNull(hexColor);
+        return color != null ? color : 0;
+    }
+
+    private Drawable drawableOrNull(String base64) {
+        Bitmap bitmap = Util.decodeBase64BitmapOrNull(base64);
+        return bitmap != null ? new BitmapDrawable(bkdView.getResources(), bitmap) : null;
+    }
 
     private void configureBarkoderView(Context context, Map<String, Object> creationParams) {
         bkdView.config = createConfig(context, creationParams);

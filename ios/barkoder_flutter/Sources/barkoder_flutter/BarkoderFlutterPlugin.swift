@@ -198,8 +198,6 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.setResultConfirmationTimeoutMs(call, result: result)
             case "setResultConfirmationMinDurationMs":
                 self?.setResultConfirmationMinDurationMs(call, result: result)
-            case "setResultConfirmationResetOnNewBarcodeMs":
-                self?.setResultConfirmationResetOnNewBarcodeMs(call, result: result)
             case "setUpcEanDeblurEnabled":
                 self?.setUpcEanDeblurEnabled(call, result: result)
             case "setMisshaped1DEnabled":
@@ -300,8 +298,6 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.getResultConfirmationTimeoutMs(result)
             case "getResultConfirmationMinDurationMs":
                 self?.getResultConfirmationMinDurationMs(result)
-            case "getResultConfirmationResetOnNewBarcodeMs":
-                self?.getResultConfirmationResetOnNewBarcodeMs(result)
             case "getBarkoderResolution":
                 self?.getBarkoderResolution(result)
             case "getRoiCenterMark":
@@ -486,6 +482,202 @@ public class BarkoderPlatformView: NSObject, FlutterPlatformView {
                 self?.getPowerSavingMode(result)
             case "getDeviceId":
                 self?.getDeviceId(result)
+            case "setLocationCornerRadius":
+                self?.setLocationCornerRadius(call, result: result)
+            case "getLocationCornerRadius":
+                self?.getLocationCornerRadius(result)
+            case "setShowFrameCandidates":
+                self?.setShowFrameCandidates(call, result: result)
+            case "getShowFrameCandidates":
+                self?.getShowFrameCandidates(result)
+            case "setAutoBoostEnabled":
+                self?.setAutoBoostEnabled(call, result: result)
+            case "isAutoBoostEnabled":
+                self?.isAutoBoostEnabled(result)
+            case "setResultConfirmationResetOnNewBarcodeMs":
+                self?.setResultConfirmationResetOnNewBarcodeMs(call, result: result)
+            case "getResultConfirmationResetOnNewBarcodeMs":
+                self?.getResultConfirmationResetOnNewBarcodeMs(result)
+            case "setScanLayout":
+                self?.setScanLayout(call, result: result)
+            case "getScanLayout":
+                self?.getScanLayout(result)
+            case "setARUseGyroscope":
+                self?.setARUseGyroscope(call, result: result)
+            case "getARUseGyroscope":
+                self?.getARUseGyroscope(result)
+            case "setARHideOutsideScanArea":
+                self?.setARHideOutsideScanArea(call, result: result)
+            case "getARHideOutsideScanArea":
+                self?.getARHideOutsideScanArea(result)
+            case "setARCornerRadius":
+                self?.setARCornerRadius(call, result: result)
+            case "getARCornerRadius":
+                self?.getARCornerRadius(result)
+            case "setARScanLayoutAutoAccept":
+                self?.setARScanLayoutAutoAccept(call, result: result)
+            case "getARScanLayoutAutoAccept":
+                self?.getARScanLayoutAutoAccept(result)
+            case "setARScanLayoutTextInside":
+                self?.setARScanLayoutTextInside(call, result: result)
+            case "getARScanLayoutTextInside":
+                self?.getARScanLayoutTextInside(result)
+            case "setARLocationTransitionAcceleration":
+                self?.setARLocationTransitionAcceleration(call, result: result)
+            case "getARLocationTransitionAcceleration":
+                self?.getARLocationTransitionAcceleration(result)
+            case "setARLocationTransitionDeceleration":
+                self?.setARLocationTransitionDeceleration(call, result: result)
+            case "getARLocationTransitionDeceleration":
+                self?.getARLocationTransitionDeceleration(result)
+            case "setARAppearDurationMs":
+                self?.setARAppearDurationMs(call, result: result)
+            case "getARAppearDurationMs":
+                self?.getARAppearDurationMs(result)
+            case "setARAppearStartPercent":
+                self?.setARAppearStartPercent(call, result: result)
+            case "getARAppearStartPercent":
+                self?.getARAppearStartPercent(result)
+            case "setARAppearCurve":
+                self?.setARAppearCurve(call, result: result)
+            case "getARAppearCurve":
+                self?.getARAppearCurve(result)
+            case "setARRevealMaxSpeedPercent":
+                self?.setARRevealMaxSpeedPercent(call, result: result)
+            case "getARRevealMaxSpeedPercent":
+                self?.getARRevealMaxSpeedPercent(result)
+            case "setARGlideMaxJump":
+                self?.setARGlideMaxJump(call, result: result)
+            case "getARGlideMaxJump":
+                self?.getARGlideMaxJump(result)
+            case "setARSkipTrackedRegions":
+                self?.setARSkipTrackedRegions(call, result: result)
+            case "getARSkipTrackedRegions":
+                self?.getARSkipTrackedRegions(result)
+            case "setARSkipRefreshMs":
+                self?.setARSkipRefreshMs(call, result: result)
+            case "getARSkipRefreshMs":
+                self?.getARSkipRefreshMs(result)
+            case "setARSkipMaxResults":
+                self?.setARSkipMaxResults(call, result: result)
+            case "getARSkipMaxResults":
+                self?.getARSkipMaxResults(result)
+            case "setARSkipMaxSpeedPercent":
+                self?.setARSkipMaxSpeedPercent(call, result: result)
+            case "getARSkipMaxSpeedPercent":
+                self?.getARSkipMaxSpeedPercent(result)
+            case "setARSkipLookWhileMoving":
+                self?.setARSkipLookWhileMoving(call, result: result)
+            case "getARSkipLookWhileMoving":
+                self?.getARSkipLookWhileMoving(result)
+            case "setARShowSkippedShade":
+                self?.setARShowSkippedShade(call, result: result)
+            case "getARShowSkippedShade":
+                self?.getARShowSkippedShade(result)
+            case "setARPredictionMaxMs":
+                self?.setARPredictionMaxMs(call, result: result)
+            case "getARPredictionMaxMs":
+                self?.getARPredictionMaxMs(result)
+            case "setARDecodingTimeoutMs":
+                self?.setARDecodingTimeoutMs(call, result: result)
+            case "getARDecodingTimeoutMs":
+                self?.getARDecodingTimeoutMs(result)
+            case "setQrEffort":
+                self?.setQrEffort(call, result: result)
+            case "getQrEffort":
+                self?.getQrEffort(result)
+            case "setQrSmartGrid":
+                self?.setQrSmartGrid(call, result: result)
+            case "getQrSmartGrid":
+                self?.getQrSmartGrid(result)
+            case "setQrDeblur":
+                self?.setQrDeblur(call, result: result)
+            case "getQrDeblur":
+                self?.getQrDeblur(result)
+            case "setDatamatrixEffort":
+                self?.setDatamatrixEffort(call, result: result)
+            case "getDatamatrixEffort":
+                self?.getDatamatrixEffort(result)
+            case "setDatamatrixSmartGrid":
+                self?.setDatamatrixSmartGrid(call, result: result)
+            case "getDatamatrixSmartGrid":
+                self?.getDatamatrixSmartGrid(result)
+            case "setDatamatrixDeblur":
+                self?.setDatamatrixDeblur(call, result: result)
+            case "getDatamatrixDeblur":
+                self?.getDatamatrixDeblur(result)
+            case "setPdf417Effort":
+                self?.setPdf417Effort(call, result: result)
+            case "getPdf417Effort":
+                self?.getPdf417Effort(result)
+            case "setPdf417Deblur":
+                self?.setPdf417Deblur(call, result: result)
+            case "getPdf417Deblur":
+                self?.getPdf417Deblur(result)
+            case "setAztecSmartGrid":
+                self?.setAztecSmartGrid(call, result: result)
+            case "getAztecSmartGrid":
+                self?.getAztecSmartGrid(result)
+            case "setAztecDeblur":
+                self?.setAztecDeblur(call, result: result)
+            case "getAztecDeblur":
+                self?.getAztecDeblur(result)
+            case "setCode128Deblur":
+                self?.setCode128Deblur(call, result: result)
+            case "getCode128Deblur":
+                self?.getCode128Deblur(result)
+            case "setDecodingTimeoutMs":
+                self?.setDecodingTimeoutMs(call, result: result)
+            case "getDecodingTimeoutMs":
+                self?.getDecodingTimeoutMs(result)
+            case "checkScanLayout":
+                self?.checkScanLayout(call, result: result)
+            case "resetScanLayout":
+                self?.resetScanLayout(result)
+            case "acceptScanLayout":
+                self?.acceptScanLayout(result)
+            case "configureScanLayoutButtons":
+                self?.configureScanLayoutButtons(call, result: result)
+            case "setRoiExposureMetering":
+                self?.setRoiExposureMetering(call, result: result)
+            case "setOcrTextLanguages":
+                self?.setOcrTextLanguages(call, result: result)
+            case "getOcrTextLanguages":
+                self?.getOcrTextLanguages(result)
+            case "getAvailableTextLanguages":
+                self?.getAvailableTextLanguages(result)
+            case "addMLModelFile":
+                self?.addMLModelFile(call, result: result)
+            case "addMLModelData":
+                self?.addMLModelData(call, result: result)
+            case "addMLModelFolder":
+                self?.addMLModelFolder(call, result: result)
+            case "setMLModel":
+                self?.setMLModel(call, result: result)
+            case "setMLModelByName":
+                self?.setMLModelByName(call, result: result)
+            case "getMLModelCount":
+                self?.getMLModelCount(call, result: result)
+            case "getMLModelInfo":
+                self?.getMLModelInfo(call, result: result)
+            case "getMLModel":
+                self?.getMLModel(call, result: result)
+            case "setBarcodeTypeDecodingMethod":
+                self?.setBarcodeTypeDecodingMethod(call, result: result)
+            case "getBarcodeTypeDecodingMethod":
+                self?.getBarcodeTypeDecodingMethod(call, result: result)
+            case "setCustomOptionString":
+                self?.setCustomOptionString(call, result: result)
+            case "getCustomOptionString":
+                self?.getCustomOptionString(call, result: result)
+            case "setGlobalOption":
+                self?.setGlobalOption(call, result: result)
+            case "getGlobalOption":
+                self?.getGlobalOption(call, result: result)
+            case "addMLModelAsset":
+                self?.addMLModelAsset(call, result: result)
+            case "addMLModelAssets":
+                self?.addMLModelAssets(call, result: result)
             default:
                 break
             }
@@ -849,23 +1041,37 @@ extension BarkoderPlatformView {
         else {
             return
         }
-                                
-        guard let specificConfig = SpecificConfig(decoderType: .init(rawValue: typeRawValue)) else {
+        
+        guard let decoderConfig = barkoderView.config?.decoderConfig else {
             result(
                 FlutterError(
-                    code: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorCode,
-                    message: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorMessage,
+                    code: BarkoderFlutterErrors.BARKODER_VIEW_DESTROYED.errorCode,
+                    message: BarkoderFlutterErrors.BARKODER_VIEW_DESTROYED.errorMessage,
                     details: nil
                 )
             )
             return
         }
-                
-        switch specificConfig.decoderType() {
-        case Code128, Code93, Code39, Code11, Msi, Codabar:
-            specificConfig.setLengthRangeWithMinimum(Int32(min), maximum: Int32(max))
-            
-            result(nil)
+        
+        // The range is set on the view's decoder config, so it applies to scanning
+        let specificConfig: SpecificConfig
+        switch DecoderType(rawValue: typeRawValue) {
+        case Code128:
+            specificConfig = decoderConfig.code128
+        case Code93:
+            specificConfig = decoderConfig.code93
+        case Code39:
+            specificConfig = decoderConfig.code39
+        case Code11:
+            specificConfig = decoderConfig.code11
+        case Msi:
+            specificConfig = decoderConfig.msi
+        case Codabar:
+            specificConfig = decoderConfig.codabar
+        case Pharmacode:
+            specificConfig = decoderConfig.pharmacode
+        case PharmacodeTwoTrack:
+            specificConfig = decoderConfig.pharmacodeTwoTrack
         default:
             result(
                 FlutterError(
@@ -874,8 +1080,20 @@ extension BarkoderPlatformView {
                     details: nil
                 )
             )
+            return
         }
-
+        
+        if specificConfig.setLengthRangeWithMinimum(Int32(min), maximum: Int32(max)) == 0 {
+            result(nil)
+        } else {
+            result(
+                FlutterError(
+                    code: BarkoderFlutterErrors.LENGTH_RANGE_NOT_VALID.errorCode,
+                    message: BarkoderFlutterErrors.LENGTH_RANGE_NOT_VALID.errorMessage,
+                    details: nil
+                )
+            )
+        }
     }
     
     private func setEncodingCharacterSet(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
@@ -1144,6 +1362,22 @@ extension BarkoderPlatformView {
                     decoderConfig.maxiCode.enabled = enabled
                 case OCRText:
                     decoderConfig.ocrText.enabled = enabled
+                case RMQR:
+                    decoderConfig.rmqr.enabled = enabled
+                case Pharmacode:
+                    decoderConfig.pharmacode.enabled = enabled
+                case PharmacodeTwoTrack:
+                    decoderConfig.pharmacodeTwoTrack.enabled = enabled
+                case UPU4State:
+                    decoderConfig.upu4State.enabled = enabled
+                case CanadaPost:
+                    decoderConfig.canadaPost.enabled = enabled
+                case HanXin:
+                    decoderConfig.hanXin.enabled = enabled
+                case Mailmark:
+                    decoderConfig.mailmark.enabled = enabled
+                case CEPNet:
+                    decoderConfig.cepnet.enabled = enabled
                 default:
                     result(
                         FlutterError(
@@ -1233,17 +1467,6 @@ extension BarkoderPlatformView {
         
         barkoderView.config?.resultConfirmationMinDurationMs = resultConfirmationMinDurationMs
 
-        result(nil)
-    }
-
-    private func setResultConfirmationResetOnNewBarcodeMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-        guard let value = call.arguments as? Int else {
-            result(FlutterError(code: "error", message: "Missing or invalid argument: value", details: nil))
-            return
-        }
-        
-        barkoderView.config?.resultConfirmationResetOnNewBarcodeMs = value
-        
         result(nil)
     }
     
@@ -1866,6 +2089,557 @@ extension BarkoderPlatformView {
         result(nil)
     }
      
+    
+    private func setLocationCornerRadius(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.locationCornerRadius = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setShowFrameCandidates(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.showFrameCandidates = value
+        
+        result(nil)
+    }
+    
+    private func setAutoBoostEnabled(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.autoBoostEnabled = value
+        
+        result(nil)
+    }
+    
+    private func setResultConfirmationResetOnNewBarcodeMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.resultConfirmationResetOnNewBarcodeMs = value
+        
+        result(nil)
+    }
+    
+    private func setScanLayout(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? String else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.scanLayout = value
+        
+        result(nil)
+    }
+    
+    private func setARUseGyroscope(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.useGyroscope = value
+        
+        result(nil)
+    }
+    
+    private func setARHideOutsideScanArea(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.hideOutsideScanArea = value
+        
+        result(nil)
+    }
+    
+    private func setARCornerRadius(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.cornerRadius = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARScanLayoutAutoAccept(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.scanLayoutAutoAccept = value
+        
+        result(nil)
+    }
+    
+    private func setARScanLayoutTextInside(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.scanLayoutTextInside = value
+        
+        result(nil)
+    }
+    
+    private func setARLocationTransitionAcceleration(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.locationTransitionAcceleration = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARLocationTransitionDeceleration(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.locationTransitionDeceleration = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARAppearDurationMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.appearDurationMs = value
+        
+        result(nil)
+    }
+    
+    private func setARAppearStartPercent(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.appearStartPercent = value
+        
+        result(nil)
+    }
+    
+    private func setARAppearCurve(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.appearCurve = value
+        
+        result(nil)
+    }
+    
+    private func setARRevealMaxSpeedPercent(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.revealMaxSpeedPercent = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARGlideMaxJump(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.glideMaxJump = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARSkipTrackedRegions(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.skipTrackedRegions = value
+        
+        result(nil)
+    }
+    
+    private func setARSkipRefreshMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.skipRefreshMs = value
+        
+        result(nil)
+    }
+    
+    private func setARSkipMaxResults(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.skipMaxResults = value
+        
+        result(nil)
+    }
+    
+    private func setARSkipMaxSpeedPercent(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Double else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.skipMaxSpeedPercent = Float(value)
+        
+        result(nil)
+    }
+    
+    private func setARSkipLookWhileMoving(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.skipLookWhileMoving = value
+        
+        result(nil)
+    }
+    
+    private func setARShowSkippedShade(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Bool else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.showSkippedShade = value
+        
+        result(nil)
+    }
+    
+    private func setARPredictionMaxMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.predictionMaxMs = value
+        
+        result(nil)
+    }
+
+    private func setARDecodingTimeoutMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.arConfig.decodingTimeoutMs = value
+        
+        result(nil)
+    }
+    
+    private func setQrEffort(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.qr.effort = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setQrSmartGrid(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.qr.smartGrid = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setQrDeblur(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.qr.deblur = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setDatamatrixEffort(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.datamatrix.effort = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setDatamatrixSmartGrid(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.datamatrix.smartGrid = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setDatamatrixDeblur(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.datamatrix.deblur = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setPdf417Effort(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.pdf417.effort = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setPdf417Deblur(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.pdf417.deblur = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setAztecSmartGrid(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.aztec.smartGrid = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setAztecDeblur(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.aztec.deblur = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func setCode128Deblur(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.code128Deblur = Int32(value)
+        
+        result(nil)
+    }
+
+    private func setDecodingTimeoutMs(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let value = call.arguments as? Int else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.decodingTimeoutMs = Int32(value)
+        
+        result(nil)
+    }
+    
+    private func checkScanLayout(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let layout = call.arguments as? String else {
+            result(invalidArgumentError("value"))
+            return
+        }
+        
+        result(Config.checkScanLayout(layout))
+    }
+    
+    private func resetScanLayout(_ result: @escaping FlutterResult) {
+        barkoderView.resetScanLayout()
+        
+        result(nil)
+    }
+    
+    private func acceptScanLayout(_ result: @escaping FlutterResult) {
+        barkoderView.acceptScanLayout()
+        
+        result(nil)
+    }
+    
+    private func configureScanLayoutButtons(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        let arguments = call.arguments as? [String: Any] ?? [:]
+        
+        var frame: NSValue?
+        if let frameMap = arguments["frame"] as? [String: Any] {
+            guard let x = frameMap["x"] as? Double,
+                  let y = frameMap["y"] as? Double,
+                  let width = frameMap["width"] as? Double,
+                  let height = frameMap["height"] as? Double else {
+                result(invalidArgumentError("frame"))
+                return
+            }
+            frame = NSValue(cgRect: CGRect(x: x, y: y, width: width, height: height))
+        }
+        
+        // An option left out keeps the SDK's default
+        barkoderView.configureScanLayoutButtons(
+            visible: arguments["visible"] as? Bool ?? true,
+            frame: frame,
+            resetTitle: arguments["resetTitle"] as? String,
+            acceptTitle: arguments["acceptTitle"] as? String,
+            resetIcon: Util.image(fromBase64: arguments["resetIcon"] as? String),
+            acceptIcon: Util.image(fromBase64: arguments["acceptIcon"] as? String),
+            titleColor: UIColor.fromHexOrNil(arguments["titleColor"] as? String),
+            resetColor: UIColor.fromHexOrNil(arguments["resetColor"] as? String),
+            acceptColorWaiting: UIColor.fromHexOrNil(arguments["acceptColorWaiting"] as? String),
+            acceptColorRequired: UIColor.fromHexOrNil(arguments["acceptColorRequired"] as? String),
+            acceptColorComplete: UIColor.fromHexOrNil(arguments["acceptColorComplete"] as? String),
+            cornerRadius: (arguments["cornerRadius"] as? Double).map { NSNumber(value: $0) }
+        ) { [weak self] state in
+            self?.uiEventsHandler.sink?(Util.scanLayoutStateToJsonString(state))
+        }
+        
+        result(nil)
+    }
+    
+    private func setRoiExposureMetering(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let sizePercent = call.arguments as? Int else {
+            result(invalidArgumentError("sizePercent"))
+            return
+        }
+        
+        barkoderView.setROIExposureMetering(sizePercent: sizePercent)
+        
+        result(nil)
+    }
+    
+    private func setOcrTextLanguages(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let languages = call.arguments as? [String] else {
+            result(invalidArgumentError("languages"))
+            return
+        }
+        
+        barkoderView.config?.decoderConfig?.ocrText.languages = languages
+        
+        result(nil)
+    }
+    
+    private func addMLModelFile(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let path = arguments["path"] as? String else {
+            result(invalidArgumentError("type, path"))
+            return
+        }
+        
+        var error: NSString?
+        let added = Config.addMLModelFile(type, path: path, name: arguments["name"] as? String, error: &error)
+        result(mlModelResult(added, error))
+    }
+    
+    private func addMLModelData(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let data = arguments["data"] as? FlutterStandardTypedData else {
+            result(invalidArgumentError("type, data"))
+            return
+        }
+        
+        var error: NSString?
+        let added = Config.addMLModelData(type, data: data.data, name: arguments["name"] as? String, error: &error)
+        result(mlModelResult(added, error))
+    }
+    
+    private func addMLModelFolder(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let path = arguments["path"] as? String else {
+            result(invalidArgumentError("type, path"))
+            return
+        }
+        
+        var error: NSString?
+        let added = Config.addMLModelFolder(type, path: path, error: &error)
+        result(mlModelResult(added, error))
+    }
+    
+    private func setMLModel(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let index = arguments["index"] as? Int else {
+            result(invalidArgumentError("type, index"))
+            return
+        }
+        
+        var error: NSString?
+        let selected = Config.setMLModel(type, index: Int32(index), error: &error)
+        result(mlModelResult(selected, error))
+    }
+    
+    private func setMLModelByName(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let name = arguments["name"] as? String else {
+            result(invalidArgumentError("type, name"))
+            return
+        }
+        
+        var error: NSString?
+        let selected = Config.setMLModelByName(type, name: name, error: &error)
+        result(mlModelResult(selected, error))
+    }
 }
 
 // MARK: - Getters
@@ -1997,6 +2771,10 @@ extension BarkoderPlatformView {
             result([decoderConfig.codabar.minimumLength, decoderConfig.codabar.maximumLength])
         case Code39:
             result([decoderConfig.code39.minimumLength, decoderConfig.code39.maximumLength])
+        case Pharmacode:
+            result([decoderConfig.pharmacode.minimumLength, decoderConfig.pharmacode.maximumLength])
+        case PharmacodeTwoTrack:
+            result([decoderConfig.pharmacodeTwoTrack.minimumLength, decoderConfig.pharmacodeTwoTrack.maximumLength])
         default:
             result(
                 FlutterError(
@@ -2148,6 +2926,22 @@ extension BarkoderPlatformView {
             result(decoderConfig.maxiCode.enabled)
         case OCRText:
             result(decoderConfig.ocrText.enabled)
+        case RMQR:
+            result(decoderConfig.rmqr.enabled)
+        case Pharmacode:
+            result(decoderConfig.pharmacode.enabled)
+        case PharmacodeTwoTrack:
+            result(decoderConfig.pharmacodeTwoTrack.enabled)
+        case UPU4State:
+            result(decoderConfig.upu4State.enabled)
+        case CanadaPost:
+            result(decoderConfig.canadaPost.enabled)
+        case HanXin:
+            result(decoderConfig.hanXin.enabled)
+        case Mailmark:
+            result(decoderConfig.mailmark.enabled)
+        case CEPNet:
+            result(decoderConfig.cepnet.enabled)
         default:
             result(
                 FlutterError(
@@ -2197,10 +2991,6 @@ extension BarkoderPlatformView {
 
     private func getResultConfirmationMinDurationMs(_ result: @escaping FlutterResult) {
         result(barkoderView.config?.resultConfirmationMinDurationMs)
-    }
-
-    private func getResultConfirmationResetOnNewBarcodeMs(_ result: @escaping FlutterResult) {
-        result(barkoderView.config?.resultConfirmationResetOnNewBarcodeMs)
     }
 
     private func getBarkoderResolution(_ result: @escaping FlutterResult) {
@@ -2361,5 +3151,414 @@ extension BarkoderPlatformView {
     
     private func getDeviceId(_ result: @escaping FlutterResult) {
         result(barkoderView.config?.decoderConfig?.getDeviceId())
+    }
+    
+    private func getLocationCornerRadius(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.locationCornerRadius)
+    }
+    
+    private func getShowFrameCandidates(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.showFrameCandidates)
+    }
+    
+    private func isAutoBoostEnabled(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.autoBoostEnabled)
+    }
+    
+    private func getResultConfirmationResetOnNewBarcodeMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.resultConfirmationResetOnNewBarcodeMs)
+    }
+    
+    private func getScanLayout(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.scanLayout)
+    }
+    
+    private func getARUseGyroscope(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.useGyroscope)
+    }
+    
+    private func getARHideOutsideScanArea(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.hideOutsideScanArea)
+    }
+    
+    private func getARCornerRadius(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.cornerRadius)
+    }
+    
+    private func getARScanLayoutAutoAccept(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.scanLayoutAutoAccept)
+    }
+    
+    private func getARScanLayoutTextInside(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.scanLayoutTextInside)
+    }
+    
+    private func getARLocationTransitionAcceleration(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.locationTransitionAcceleration)
+    }
+    
+    private func getARLocationTransitionDeceleration(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.locationTransitionDeceleration)
+    }
+    
+    private func getARAppearDurationMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.appearDurationMs)
+    }
+    
+    private func getARAppearStartPercent(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.appearStartPercent)
+    }
+    
+    private func getARAppearCurve(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.appearCurve)
+    }
+    
+    private func getARRevealMaxSpeedPercent(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.revealMaxSpeedPercent)
+    }
+    
+    private func getARGlideMaxJump(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.glideMaxJump)
+    }
+    
+    private func getARSkipTrackedRegions(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.skipTrackedRegions)
+    }
+    
+    private func getARSkipRefreshMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.skipRefreshMs)
+    }
+    
+    private func getARSkipMaxResults(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.skipMaxResults)
+    }
+    
+    private func getARSkipMaxSpeedPercent(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.skipMaxSpeedPercent)
+    }
+    
+    private func getARSkipLookWhileMoving(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.skipLookWhileMoving)
+    }
+    
+    private func getARShowSkippedShade(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.showSkippedShade)
+    }
+    
+    private func getARPredictionMaxMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.predictionMaxMs)
+    }
+
+    private func getARDecodingTimeoutMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.arConfig.decodingTimeoutMs)
+    }
+    
+    private func getQrEffort(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.qr.effort)
+    }
+    
+    private func getQrSmartGrid(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.qr.smartGrid)
+    }
+    
+    private func getQrDeblur(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.qr.deblur)
+    }
+    
+    private func getDatamatrixEffort(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.datamatrix.effort)
+    }
+    
+    private func getDatamatrixSmartGrid(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.datamatrix.smartGrid)
+    }
+    
+    private func getDatamatrixDeblur(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.datamatrix.deblur)
+    }
+    
+    private func getPdf417Effort(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.pdf417.effort)
+    }
+    
+    private func getPdf417Deblur(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.pdf417.deblur)
+    }
+    
+    private func getAztecSmartGrid(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.aztec.smartGrid)
+    }
+    
+    private func getAztecDeblur(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.aztec.deblur)
+    }
+    
+    private func getCode128Deblur(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.code128Deblur)
+    }
+
+    private func getDecodingTimeoutMs(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.decodingTimeoutMs)
+    }
+    
+    private func getOcrTextLanguages(_ result: @escaping FlutterResult) {
+        result(barkoderView.config?.decoderConfig?.ocrText.languages ?? [])
+    }
+    
+    private func getAvailableTextLanguages(_ result: @escaping FlutterResult) {
+        result(Config.getAvailableTextLanguages())
+    }
+    
+    private func getMLModelCount(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let type = mlModelType(call.arguments) else {
+            result(invalidArgumentError("type"))
+            return
+        }
+        
+        result(Int(Config.getMLModelCount(type)))
+    }
+    
+    private func getMLModelInfo(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let index = arguments["index"] as? Int else {
+            result(invalidArgumentError("type, index"))
+            return
+        }
+        
+        // As JSON, which Dart decodes (the same as on Android); nil for a wrong index
+        guard let info = Config.getMLModelInfo(type, index: Int32(index)),
+              let infoData = try? JSONSerialization.data(withJSONObject: info) else {
+            result(nil)
+            return
+        }
+        result(String(data: infoData, encoding: .utf8))
+    }
+    
+    private func getMLModel(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let type = mlModelType(call.arguments) else {
+            result(invalidArgumentError("type"))
+            return
+        }
+        
+        result(Int(Config.getMLModel(type)))
+    }
+
+    private func setBarcodeTypeDecodingMethod(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let typeRawValue = arguments["type"] as? Int,
+              let method = decodingMethodOf(arguments["method"]) else {
+            result(invalidArgumentError("type, method"))
+            return
+        }
+
+        guard let decoderConfig = barkoderView.config?.decoderConfig,
+              let specificConfig = specificConfigRef(decoderConfig, typeRawValue) else {
+            result(
+                FlutterError(
+                    code: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorCode,
+                    message: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorMessage,
+                    details: nil
+                )
+            )
+            return
+        }
+
+        specificConfig.decodingMethod = method
+        result(nil)
+    }
+
+    private func getBarcodeTypeDecodingMethod(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let typeRawValue = call.arguments as? Int else {
+            result(invalidArgumentError("type"))
+            return
+        }
+
+        guard let decoderConfig = barkoderView.config?.decoderConfig,
+              let specificConfig = specificConfigRef(decoderConfig, typeRawValue) else {
+            result(
+                FlutterError(
+                    code: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorCode,
+                    message: BarkoderFlutterErrors.BARCODE_TYPE_NOT_FOUNDED.errorMessage,
+                    details: nil
+                )
+            )
+            return
+        }
+
+        result(Int(specificConfig.decodingMethod.rawValue))
+    }
+
+    private func setCustomOptionString(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let option = arguments["option"] as? String,
+              let value = arguments["value"] as? String else {
+            result(invalidArgumentError("option, value"))
+            return
+        }
+
+        result(Int(barkoderView.config?.decoderConfig?.setcustomOptionString(option, value: value) ?? -1))
+    }
+
+    private func getCustomOptionString(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let option = call.arguments as? String else {
+            result(invalidArgumentError("option"))
+            return
+        }
+
+        result(barkoderView.config?.decoderConfig?.getcustomOptionString(option) ?? "")
+    }
+
+    private func setGlobalOption(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let option = globalOptionOf(arguments["option"]),
+              let value = arguments["value"] as? Int else {
+            result(invalidArgumentError("option, value"))
+            return
+        }
+
+        result(Int(Config.setGlobalOption(option, value: Int32(value))))
+    }
+
+    private func getGlobalOption(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let option = globalOptionOf(call.arguments) else {
+            result(invalidArgumentError("option"))
+            return
+        }
+
+        result(Int(Config.getGlobalOption(option)))
+    }
+
+    private func addMLModelAsset(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let path = arguments["path"] as? String else {
+            result(invalidArgumentError("type, path"))
+            return
+        }
+
+        var error: NSString?
+        let added = Config.addMLModelFile(type, path: flutterAssetPath(path), name: arguments["name"] as? String, error: &error)
+        result(mlModelResult(added, error))
+    }
+
+    private func addMLModelAssets(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+        guard let arguments = call.arguments as? [String: Any],
+              let type = mlModelType(arguments["type"]),
+              let path = arguments["path"] as? String else {
+            result(invalidArgumentError("type, path"))
+            return
+        }
+
+        var error: NSString?
+        let added = Config.addMLModelFolder(type, path: flutterAssetPath(path), error: &error)
+        result(mlModelResult(added, error))
+    }
+}
+
+// MARK: - Helpers
+
+private extension BarkoderPlatformView {
+
+    // How a 1D barcode type is read, by its number (BarkoderDecodingMethod); nil for an unknown number
+    func decodingMethodOf(_ value: Any?) -> DecodingMethod? {
+        guard let value = value as? Int, value >= 0, value <= Int(DecodingMethod_LineAndSegmented.rawValue) else {
+            return nil
+        }
+        return DecodingMethod(rawValue: UInt32(value))
+    }
+
+    // A global option of the lib by its number (BarkoderGlobalOption); nil for an unknown number
+    func globalOptionOf(_ value: Any?) -> GlobalOption? {
+        guard let value = value as? Int, value >= 0, value <= Int(GlobalOption_SetMaximumTotalThreads.rawValue) else {
+            return nil
+        }
+        return GlobalOption(rawValue: UInt32(value))
+    }
+
+    // The decoder config of a barcode type (BarcodeType number) inside the scanner's config; nil for an unknown number
+    func specificConfigRef(_ decoderConfig: Config, _ typeRawValue: Int) -> SpecificConfig? {
+        guard typeRawValue >= 0 else {
+            return nil
+        }
+        switch DecoderType(rawValue: UInt32(typeRawValue)) {
+        case Aztec: return decoderConfig.aztec
+        case AztecCompact: return decoderConfig.aztecCompact
+        case QR: return decoderConfig.qr
+        case QRMicro: return decoderConfig.qrMicro
+        case Code128: return decoderConfig.code128
+        case Code93: return decoderConfig.code93
+        case Code39: return decoderConfig.code39
+        case Codabar: return decoderConfig.codabar
+        case Code11: return decoderConfig.code11
+        case Msi: return decoderConfig.msi
+        case UpcA: return decoderConfig.upcA
+        case UpcE: return decoderConfig.upcE
+        case UpcE1: return decoderConfig.upcE1
+        case Ean13: return decoderConfig.ean13
+        case Ean8: return decoderConfig.ean8
+        case PDF417: return decoderConfig.pdf417
+        case PDF417Micro: return decoderConfig.pdf417Micro
+        case Datamatrix: return decoderConfig.datamatrix
+        case Code25: return decoderConfig.code25
+        case Interleaved25: return decoderConfig.interleaved25
+        case ITF14: return decoderConfig.itf14
+        case IATA25: return decoderConfig.iata25
+        case Matrix25: return decoderConfig.matrix25
+        case Datalogic25: return decoderConfig.datalogic25
+        case COOP25: return decoderConfig.coop25
+        case Code32: return decoderConfig.code32
+        case Telepen: return decoderConfig.telepen
+        case Dotcode: return decoderConfig.dotcode
+        case IDDocument: return decoderConfig.idDocument
+        case Databar14: return decoderConfig.databar14
+        case DatabarLimited: return decoderConfig.databarLimited
+        case DatabarExpanded: return decoderConfig.databarExpanded
+        case PostalIMB: return decoderConfig.postalIMB
+        case Postnet: return decoderConfig.postnet
+        case Planet: return decoderConfig.planet
+        case AustralianPost: return decoderConfig.australianPost
+        case RoyalMail: return decoderConfig.royalMail
+        case KIX: return decoderConfig.kix
+        case JapanesePost: return decoderConfig.japanesePost
+        case MaxiCode: return decoderConfig.maxiCode
+        case OCRText: return decoderConfig.ocrText
+        case RMQR: return decoderConfig.rmqr
+        case Pharmacode: return decoderConfig.pharmacode
+        case PharmacodeTwoTrack: return decoderConfig.pharmacodeTwoTrack
+        case UPU4State: return decoderConfig.upu4State
+        case CanadaPost: return decoderConfig.canadaPost
+        case HanXin: return decoderConfig.hanXin
+        case Mailmark: return decoderConfig.mailmark
+        case CEPNet: return decoderConfig.cepnet
+        default: return nil
+        }
+    }
+
+    // A Flutter asset (as in pubspec.yaml), as Flutter packs it in the app bundle
+    func flutterAssetPath(_ path: String) -> String {
+        return Bundle.main.bundleURL.appendingPathComponent(FlutterDartProject.lookupKey(forAsset: path)).path
+    }
+    
+    // A missing or invalid argument: answered, so the Dart future doesn't wait forever
+    func invalidArgumentError(_ name: String) -> FlutterError {
+        return FlutterError(code: "error", message: "Missing or invalid argument: \(name)", details: nil)
+    }
+    
+    // The ML model type by its number (BarkoderMLModelType's index in Dart); nil for an unknown number
+    func mlModelType(_ value: Any?) -> BKModelType? {
+        switch value as? Int {
+        case BKModelType.locator.rawValue:
+            return .locator
+        case BKModelType.mrzOcr.rawValue:
+            return .mrzOcr
+        default:
+            return nil
+        }
+    }
+    
+    // The result of an ML model call: the SDK's number and its error text
+    func mlModelResult(_ result: Int32, _ error: NSString?) -> [String: Any] {
+        return ["result": Int(result), "error": (error as String?) ?? ""]
     }
 }

@@ -1,3 +1,19 @@
+## 2.0.37-beta.165
+- Updated barKoder SDK to 2.0.37-beta.165.
+- Beta of barKoder SDK 2.0. Keep 1.x in the apps you ship until 2.0 is officially released.
+- Needs a 2.0 license key: 1.x keys don’t work with 2.0. Get a beta key at barkoder.com/trial-beta.
+- Template Scan: reads a barcode and the printed text fields around it in one scan, returned as one result (setScanLayout).
+- New AR tracking: each box stays on its barcode as the camera moves, through blur and partial cover. The AR is now much faster: barcodes already tracked aren’t decoded on every frame, so each frame only looks for new ones.
+- Eight new barcode types: rMQR, Han Xin, Pharmacode (one and two track), UPU 4-State, Canada Post, Royal Mail Mailmark and CEPNet. Off by default; Pharmacode and Han Xin are separate license options.
+- New settings for hard to read codes: effort, smart grid and new deblur engines for QR, Data Matrix, PDF417, Aztec and Code 128.
+- Auto boost tries harder on the code the user keeps aiming at, and frame candidates show where the scanner still sees a code.
+- AI barcode detector: finds every barcode in the camera view, including small, dotted and engraved ones. On by default.
+- Drastically improved performance while reading: QR, PDF417, Aztec, MaxiCode and postal codes, crumpled and blurred codes, worn 1D labels, and codes in hard light.
+- Far fewer misreads.
+- barKoder’s own OCR engine, up to 10× faster: MRZ in real time, and general text in 48 languages.
+- Slow speed setting takes about 15% less time per frame.
+- The first start on a new device takes a moment longer while the SDK measures the device once.
+
 ## 1.7.5
 * Updated barKoder SDK to 1.7.5.
 * Added result confirmation, with getters: a barcode is returned only after it has been decoded the number of times set with setResultConfirmationCount. Optional: setResultConfirmationMinDurationMs (the minimum time the barcode must stay in view), setResultConfirmationTimeoutMs (the count resets if the barcode isn't decoded for this long) and setResultConfirmationResetOnNewBarcodeMs (the count resets when the camera moves to another barcode).

@@ -158,7 +158,15 @@ enum BarcodeType {
   kix,
   japanesePost,
   maxiCode,
-  ocrText;
+  ocrText,
+  rmqr,
+  pharmacode,
+  pharmacodeTwoTrack,
+  upu4State,
+  canadaPost,
+  hanXin,
+  mailmark,
+  cepnet;
 }
 
 enum FormattingType { disabled, automatic, gs1, aamva, sadl, bcbp }
@@ -198,6 +206,38 @@ enum BarkoderAROverlayRefresh { smooth, normal }
 enum BarkoderARLocationType { none, tight, boundingBox }
 
 enum BarkoderARHeaderShowMode { never, always, onSelected }
+
+enum BarkoderScanLayoutAcceptState { waiting, required, complete }
+
+enum BarkoderMLModelType { locator, mrzOcr }
+
+/// How a 1D barcode type is read ([Barkoder.setBarcodeTypeDecodingMethod]); barcode types that aren't 1D ignore it.
+/// [automatic] is the SDK's choice (default).
+enum BarkoderDecodingMethod { automatic, segmented, line, lineAndSegmented }
+
+/// Global options of the barKoder lib ([Barkoder.setGlobalOption]); they apply to every scanner in the app.
+enum BarkoderGlobalOption {
+  /// ML locator input size at decoding speed fast: long side in pixels (64-2048, rounded up to 32; 0 = built-in).
+  /// Set before the scanner starts.
+  mlInputSizeFast(7),
+
+  /// The same at decoding speed normal
+  mlInputSizeNormal(8),
+
+  /// The same at decoding speed slow
+  mlInputSizeSlow(9),
+
+  /// The same at decoding speed rigorous
+  mlInputSizeRigorous(10),
+
+  /// All CPU threads for decoding together (1-64; default 4, at most the cores; 0 = no limit)
+  maximumTotalThreads(11);
+
+  const BarkoderGlobalOption(this.value);
+
+  /// The option's number in the barKoder lib
+  final int value;
+}
 
 class BarkoderErrors {
   static const String barkodeViewNotMountedDesc = "Barkoder is not mounted";
@@ -245,6 +285,9 @@ class BarkoderConfig {
   int? resultConfirmationTimeoutMs;
   int? resultConfirmationMinDurationMs;
   int? resultConfirmationResetOnNewBarcodeMs;
+  double? locationCornerRadius;
+  bool? showFrameCandidates;
+  bool? autoBoostEnabled;
   DekoderConfig? decoder;
   BarkoderARConfig? arConfig;
 
@@ -277,6 +320,9 @@ class BarkoderConfig {
       this.resultConfirmationTimeoutMs,
       this.resultConfirmationMinDurationMs,
       this.resultConfirmationResetOnNewBarcodeMs,
+      this.locationCornerRadius,
+      this.showFrameCandidates,
+      this.autoBoostEnabled,
       this.decoder,
       this.arConfig});
 
@@ -310,6 +356,9 @@ class BarkoderConfig {
       "resultConfirmationTimeoutMs": resultConfirmationTimeoutMs,
       "resultConfirmationMinDurationMs": resultConfirmationMinDurationMs,
       "resultConfirmationResetOnNewBarcodeMs": resultConfirmationResetOnNewBarcodeMs,
+      "locationCornerRadius": locationCornerRadius,
+      "showFrameCandidates": showFrameCandidates,
+      "autoBoostEnabled": autoBoostEnabled,
       "decoder": decoder?.toMap(),
       "arConfig": arConfig?.toJson(),
     };
@@ -362,6 +411,14 @@ class DekoderConfig {
   BarcodeConfig? japanesePost;
   BarcodeConfig? maxiCode;
   BarcodeConfig? ocrText;
+  BarcodeConfig? rmqr;
+  BarcodeConfigWithLength? pharmacode;
+  BarcodeConfigWithLength? pharmacodeTwoTrack;
+  BarcodeConfig? upu4State;
+  BarcodeConfig? canadaPost;
+  BarcodeConfig? hanXin;
+  BarcodeConfig? mailmark;
+  BarcodeConfig? cepnet;
   GeneralSettings? general;
 
   DekoderConfig(
@@ -406,6 +463,14 @@ class DekoderConfig {
       this.japanesePost,
       this.maxiCode,
       this.ocrText,
+      this.rmqr,
+      this.pharmacode,
+      this.pharmacodeTwoTrack,
+      this.upu4State,
+      this.canadaPost,
+      this.hanXin,
+      this.mailmark,
+      this.cepnet,
       this.general});
 
   Map<String, dynamic> toMap() {
@@ -451,6 +516,14 @@ class DekoderConfig {
       'Japanese Post': japanesePost?.toMap(),
       'MaxiCode': maxiCode?.toMap(),
       'OCR Text': ocrText?.toMap(),
+      'rMQR': rmqr?.toMap(),
+      'Pharmacode': pharmacode?.toMap(),
+      'Pharmacode Two-Track': pharmacodeTwoTrack?.toMap(),
+      'UPU 4-State': upu4State?.toMap(),
+      'Canada Post': canadaPost?.toMap(),
+      'Han Xin': hanXin?.toMap(),
+      'Mailmark': mailmark?.toMap(),
+      'CEPNet': cepnet?.toMap(),
       'general': general?.toMap()
     };
 
@@ -487,6 +560,26 @@ class BarkoderARConfig {
   double? headerHorizontalTextMargin;
   double? headerVerticalTextMargin;
   String? headerTextFormat;
+  bool? useGyroscope;
+  bool? hideOutsideScanArea;
+  double? cornerRadius;
+  bool? scanLayoutAutoAccept;
+  bool? scanLayoutTextInside;
+  double? locationTransitionAcceleration;
+  double? locationTransitionDeceleration;
+  int? appearDurationMs;
+  int? appearStartPercent;
+  int? appearCurve;
+  double? revealMaxSpeedPercent;
+  double? glideMaxJump;
+  bool? skipTrackedRegions;
+  int? skipRefreshMs;
+  int? skipMaxResults;
+  double? skipMaxSpeedPercent;
+  bool? skipLookWhileMoving;
+  bool? showSkippedShade;
+  int? predictionMaxMs;
+  int? decodingTimeoutMs;
 
   BarkoderARConfig({
     this.arMode,
@@ -515,6 +608,26 @@ class BarkoderARConfig {
     this.headerHorizontalTextMargin,
     this.headerVerticalTextMargin,
     this.headerTextFormat,
+    this.useGyroscope,
+    this.hideOutsideScanArea,
+    this.cornerRadius,
+    this.scanLayoutAutoAccept,
+    this.scanLayoutTextInside,
+    this.locationTransitionAcceleration,
+    this.locationTransitionDeceleration,
+    this.appearDurationMs,
+    this.appearStartPercent,
+    this.appearCurve,
+    this.revealMaxSpeedPercent,
+    this.glideMaxJump,
+    this.skipTrackedRegions,
+    this.skipRefreshMs,
+    this.skipMaxResults,
+    this.skipMaxSpeedPercent,
+    this.skipLookWhileMoving,
+    this.showSkippedShade,
+    this.predictionMaxMs,
+    this.decodingTimeoutMs,
   });
 
   Map<String, dynamic> toJson() {
@@ -545,6 +658,26 @@ class BarkoderARConfig {
       "headerHorizontalTextMargin": headerHorizontalTextMargin,
       "headerVerticalTextMargin": headerVerticalTextMargin,
       "headerTextFormat": headerTextFormat,
+      "useGyroscope": useGyroscope,
+      "hideOutsideScanArea": hideOutsideScanArea,
+      "cornerRadius": cornerRadius,
+      "scanLayoutAutoAccept": scanLayoutAutoAccept,
+      "scanLayoutTextInside": scanLayoutTextInside,
+      "locationTransitionAcceleration": locationTransitionAcceleration,
+      "locationTransitionDeceleration": locationTransitionDeceleration,
+      "appearDurationMs": appearDurationMs,
+      "appearStartPercent": appearStartPercent,
+      "appearCurve": appearCurve,
+      "revealMaxSpeedPercent": revealMaxSpeedPercent,
+      "glideMaxJump": glideMaxJump,
+      "skipTrackedRegions": skipTrackedRegions,
+      "skipRefreshMs": skipRefreshMs,
+      "skipMaxResults": skipMaxResults,
+      "skipMaxSpeedPercent": skipMaxSpeedPercent,
+      "skipLookWhileMoving": skipLookWhileMoving,
+      "showSkippedShade": showSkippedShade,
+      "predictionMaxMs": predictionMaxMs,
+      "decodingTimeoutMs": decodingTimeoutMs,
     };
 
     json.removeWhere((key, value) => value == null);
@@ -728,10 +861,19 @@ class QRBarcodeConfig {
   bool? enabled;
   int? dpmMode;
   bool? multiPartMerge;
+  int? effort;
+  int? smartGrid;
+  int? deblur;
   int? _minLength;
   int? _maxLength;
 
-  QRBarcodeConfig({this.enabled, this.dpmMode, this.multiPartMerge});
+  QRBarcodeConfig(
+      {this.enabled,
+      this.dpmMode,
+      this.multiPartMerge,
+      this.effort,
+      this.smartGrid,
+      this.deblur});
 
   QRBarcodeConfig.setLengthRange(
       {this.enabled, required int minLength, required int maxLength})
@@ -744,7 +886,10 @@ class QRBarcodeConfig {
       "minimumLength": _minLength,
       "maximumLength": _maxLength,
       "dpmMode": dpmMode,
-      "multiPartMerge": multiPartMerge
+      "multiPartMerge": multiPartMerge,
+      "effort": effort,
+      "smartGrid": smartGrid,
+      "deblur": deblur
     };
 
     filteredMap.removeWhere((key, value) => value == null);
@@ -755,6 +900,67 @@ class QRBarcodeConfig {
   setLengthRange(int minLength, int maxLength) {
     _minLength = minLength;
     _maxLength = maxLength;
+  }
+}
+
+/// Datamatrix settings with the decoding levels. Can be set where a [BarcodeConfigWithDpmMode] is expected
+/// ([DekoderConfig.datamatrix]).
+class DatamatrixBarcodeConfig extends BarcodeConfigWithDpmMode {
+  int? effort;
+  int? smartGrid;
+  int? deblur;
+
+  DatamatrixBarcodeConfig(
+      {bool? enabled, int? dpmMode, this.effort, this.smartGrid, this.deblur})
+      : super(enabled: enabled, dpmMode: dpmMode);
+
+  @override
+  Map<String, dynamic> toMap() {
+    Map<String, dynamic> filteredMap = super.toMap();
+    filteredMap.addAll({"effort": effort, "smartGrid": smartGrid, "deblur": deblur});
+
+    filteredMap.removeWhere((key, value) => value == null);
+
+    return filteredMap;
+  }
+}
+
+/// PDF417 settings with the decoding levels. Can be set where a [BarcodeConfig] is expected ([DekoderConfig.pdf417]).
+class PDF417BarcodeConfig extends BarcodeConfig {
+  int? effort;
+  int? deblur;
+
+  PDF417BarcodeConfig({bool? enabled, this.effort, this.deblur})
+      : super(enabled: enabled);
+
+  @override
+  Map<String, dynamic> toMap() {
+    Map<String, dynamic> filteredMap = super.toMap();
+    filteredMap.addAll({"effort": effort, "deblur": deblur});
+
+    filteredMap.removeWhere((key, value) => value == null);
+
+    return filteredMap;
+  }
+}
+
+/// Aztec settings with the decoding levels (they apply to Aztec Compact too). Can be set where a [BarcodeConfig]
+/// is expected ([DekoderConfig.aztec]).
+class AztecBarcodeConfig extends BarcodeConfig {
+  int? smartGrid;
+  int? deblur;
+
+  AztecBarcodeConfig({bool? enabled, this.smartGrid, this.deblur})
+      : super(enabled: enabled);
+
+  @override
+  Map<String, dynamic> toMap() {
+    Map<String, dynamic> filteredMap = super.toMap();
+    filteredMap.addAll({"smartGrid": smartGrid, "deblur": deblur});
+
+    filteredMap.removeWhere((key, value) => value == null);
+
+    return filteredMap;
   }
 }
 
@@ -794,6 +1000,9 @@ class GeneralSettings {
   bool? multicodeCachingEnabled;
   bool? upcEanDeblur;
   bool? enableMisshaped1D;
+  int? code128Deblur;
+  int? decodingTimeoutMs;
+  String? scanLayout;
 
   GeneralSettings(
       {this.threadsLimit,
@@ -810,7 +1019,10 @@ class GeneralSettings {
       this.multicodeCachingDuration,
       this.multicodeCachingEnabled,
       this.upcEanDeblur,
-      this.enableMisshaped1D});
+      this.enableMisshaped1D,
+      this.code128Deblur,
+      this.decodingTimeoutMs,
+      this.scanLayout});
 
   Map<String, dynamic> toMap() {
     Map<String, dynamic> filteredMap = {
@@ -828,7 +1040,10 @@ class GeneralSettings {
       "multicodeCachingDuration": multicodeCachingDuration,
       "multicodeCachingEnabled": multicodeCachingEnabled,
       "upcEanDeblur": upcEanDeblur,
-      "enableMisshaped1D": enableMisshaped1D
+      "enableMisshaped1D": enableMisshaped1D,
+      "code128Deblur": code128Deblur,
+      "decodingTimeoutMs": decodingTimeoutMs,
+      "scanLayout": scanLayout
     };
 
     filteredMap.removeWhere((key, value) => value == null);
@@ -841,5 +1056,54 @@ class GeneralSettings {
     roiY = y;
     roiWidth = width;
     roiHeight = height;
+  }
+}
+
+/// The state of the scan layout Reset / Accept buttons, from [Barkoder.onScanLayoutStateChanged].
+class BarkoderScanLayoutState {
+  /// What Accept can do now.
+  late BarkoderScanLayoutAcceptState acceptState;
+
+  /// Whether something of a label is read, so Reset has something to drop.
+  late bool canReset;
+
+  /// The fields confirmed so far.
+  late int fieldsRead;
+
+  /// All the layout's fields.
+  late int fieldCount;
+
+  /// The ids of the required fields not read yet.
+  late List<String> missing;
+
+  /// The label collected so far (a layout result), or null.
+  DecoderResult? label;
+
+  BarkoderScanLayoutState.fromJson(Map<String, dynamic> stateMap) {
+    acceptState = BarkoderScanLayoutAcceptState.values[stateMap['acceptState'] ?? 0];
+    canReset = stateMap['canReset'] ?? false;
+    fieldsRead = stateMap['fieldsRead'] ?? 0;
+    fieldCount = stateMap['fieldCount'] ?? 0;
+    missing = List<String>.from(stateMap['missing'] ?? []);
+    label = stateMap['label'] != null ? DecoderResult.fromJson(stateMap['label']) : null;
+  }
+}
+
+/// The result of an ML model call: the SDK's number and its error text.
+class BarkoderMLModelResult {
+  /// The SDK's number: an index, a count, 0 for success, or a negative value when the call was refused.
+  late int result;
+
+  /// Why the call was refused; empty when it wasn't.
+  late String error;
+
+  BarkoderMLModelResult.fromMap(Map<dynamic, dynamic> resultMap) {
+    result = resultMap['result'];
+    error = resultMap['error'] ?? '';
+  }
+
+  @override
+  String toString() {
+    return '{$result, $error}';
   }
 }
